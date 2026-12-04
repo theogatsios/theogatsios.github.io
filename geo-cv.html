@@ -118,6 +118,10 @@
     line-height:.98;margin:0 0 10px;color:#f3f6fb;letter-spacing:-.01em}
   .intro h1 .em{font-style:italic;font-weight:400;color:var(--gold)}
   .intro .role{font-size:clamp(16px,1.5vw,20px);color:var(--text-dim);margin:0 0 28px;font-weight:300}
+  /* when a second role line follows, close the gap between the two and keep
+     the 28px only under the pair */
+  .intro .role:has(+ .role2){margin-bottom:6px}
+  .intro .role2{margin-top:0}
   .scrollcue{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;
     color:var(--text-dim);text-transform:uppercase;display:flex;align-items:center;gap:10px}
   .scrollcue:after{content:"";width:1px;height:34px;background:linear-gradient(var(--gold),transparent);
@@ -262,6 +266,12 @@
     50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);border-radius:0;box-shadow:none;
     width:13px;height:12px}
   .hud .probe{color:var(--cyan)}
+
+  .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    z-index:5;opacity:0;animation:coverIn .75s ease forwards;pointer-events:none}
+  .cover.out{animation:coverOut .6s ease forwards}
+  @keyframes coverIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+  @keyframes coverOut{to{opacity:0;transform:scale(1.03)}}
 
   /* ---------- TOMOGRAPHY CONTROL ---------- */
   .tomo{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;
@@ -523,6 +533,7 @@ const STORY = [
   { type:"intro", label:"Geospatial CV",
     h1:'Theo <span class="em">Gatsios</span>',
     role:"GIS &amp; Remote Sensing Engineer — Athens, Greece",
+    role2:"Geophysicist \u2013 Geologist",
     coords:[38.6,23.8], zoom:5.4, name:"GREECE" },
 
   { tag:"Based in", name:"PALAIO FALIRO", title:"Athens, under the Acropolis",
@@ -776,9 +787,15 @@ const STORY = [
            shows. The circled scatterer and the reference star are click targets
            sitting on the symbols already drawn in the figure. */
         layers:[
+          /* Cumulative LOS displacement from the GAMMA .disp files, final epoch
+             of each stack, on the SRTM 1" grid they were geocoded to. Both orbits
+             share one footprint; the value grid gives the HUD a live readout. */
           { type:"switch", base:"CumbreVieja/", opacity:.92,
-            coordinates:[[-18.039969, 28.875862], [-17.683542, 28.875862], [-17.683542, 28.44326], [-18.039969, 28.44326]],
-            start:"asc", hint:"switch orbit \u00b7 click the ring for its time series",
+            coordinates:[[-18.0098611, 28.8579167], [-17.7248611, 28.8579167],
+                         [-17.7248611, 28.4529167], [-18.0098611, 28.4529167]],
+            values:"cv_grid.json", valueLabel:"LOS", valueUnit:" cm",
+            valueFactor:100, valueDigits:1,
+            start:"asc", hint:"switch orbit \u00b7 hover for the value \u00b7 click the ring for its time series",
             options:[ {key:"asc",  label:"Ascending",  url:"cv_asc.png"},
                       {key:"desc", label:"Descending", url:"cv_desc.png"} ] },
           // reference area: a star, matching the symbol drawn in the figure
@@ -946,10 +963,9 @@ const STORY = [
     details:[
       ["Affiliations","Harokopio University of Athens \u00b7 National and Kapodistrian University of Athens"],
       ["Themes","Volcano deformation \u00b7 Earthquake geodesy \u00b7 Rock instability"],
-      ["Methods","MT-InSAR (PS/SBAS) \u00b7 GNSS \u00b7 Seismological data"],
-      ["Collaborations","Italian Space Agency (ASI) · Universidad de Granada"]
+      ["Methods","MT-InSAR (PS/SBAS) \u00b7 GNSS \u00b7 Seismological data"]
     ] },
-  { tag:"Beyond work", name:"HELMOS", title:"Astronomy, astrophotography &amp; the deep blue",
+  { tag:"Beyond work", name:"HOBBIES", title:"Astronomy, astrophotography, sea &amp; sports",
     coords:[37.985,22.203], zoom:9.5, marker:true,
     body:`Off the clock I chase dark skies and star trails (see my
           <a href="https://github.com/theogatsios" target="_blank" rel="noopener">astrotrails</a>
@@ -1602,7 +1618,7 @@ function clearData(){
   if(map.getPitch()||map.getBearing())
     map.easeTo(still({pitch:0,bearing:0,duration:FLIGHT.reset}));
   setLegend(null);
-  probeSpec=null; hudProbe.hidden=true;
+  probeSpec=null; gridProbe=null; hudProbe.hidden=true;
 }
 
 /* ---- source + layer construction, one branch per type ---- */
@@ -1902,6 +1918,24 @@ async function addSpec(spec,i,key){
     live.layers.push(base);
 
     switchKey=opts[k].key;
+
+    /* values:"grid.json" gives the HUD a readout of the actual value under the
+       cursor. The manifest holds the grid (west, north, posting, size) and one
+       int16 file per option, in units of `scale`, gzip-compressed. Each file is
+       fetched the first time its option is shown, then kept. */
+    if(spec.values){
+      try{
+        const mr=await fetch(root+spec.values);
+        if(!mr.ok) throw new Error(`value grid manifest not found (${mr.status})`);
+        const man=await mr.json();
+        gridProbe={man, root, key:switchKey, data:{}, label:spec.valueLabel||"value",
+                   unit:spec.valueUnit||"", k:spec.valueFactor||1, dp:spec.valueDigits??1};
+        hudProbe.hidden=false;
+        hudProbe.textContent=`${gridProbe.label} \u2014`;
+        loadGrid(gridProbe, switchKey);
+      }catch(e){ console.warn("[geo-cv]", e.message); }
+    }
+
     const box=document.createElement("div");
     box.className="tomo plain";
     box.innerHTML=`<div class="fields">${opts.map(o=>
@@ -1911,6 +1945,7 @@ async function addSpec(spec,i,key){
     box.querySelectorAll("[data-k]").forEach(btn=>btn.addEventListener("click",()=>{
       k=opts.findIndex(o=>o.key===btn.dataset.k);
       switchKey=opts[k].key;
+      if(gridProbe){ gridProbe.key=switchKey; loadGrid(gridProbe, switchKey); }
       box.querySelectorAll("[data-k]").forEach(o=>
         o.setAttribute("aria-pressed", String(o===btn)));
       probe(url()).then(()=>{
@@ -2084,6 +2119,43 @@ function mergeLegends(a, b){
   return Object.assign({}, a, {groups, note:a.note||b.note});
 }
 
+/* ---- value grid readout (switch layers with `values`) ----
+   The file is gzip on disk. A server may or may not add Content-Encoding, so
+   check the gzip magic bytes rather than trusting the headers: decompress only
+   if the bytes still start 1f 8b. */
+let gridProbe=null;
+async function loadGrid(gp, key){
+  if(gp.data[key]) return;
+  const o=gp.man.orbits && gp.man.orbits[key];
+  if(!o) return;
+  gp.data[key]="loading";
+  try{
+    const r=await fetch(gp.root+o.values);
+    if(!r.ok) throw new Error(`value grid not found: ${o.values}`);
+    let buf=new Uint8Array(await r.arrayBuffer());
+    if(buf[0]===0x1f && buf[1]===0x8b){
+      const ds=new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+      buf=new Uint8Array(await new Response(ds).arrayBuffer());
+    }
+    gp.data[key]=new Int16Array(buf.buffer, buf.byteOffset, buf.byteLength>>1);
+  }catch(e){ gp.data[key]=null; console.warn("[geo-cv]", e.message); }
+}
+function gridValue(gp, lng, lat){
+  const a=gp.data[gp.key], g=gp.man.grid;
+  if(!(a instanceof Int16Array)) return undefined;          // still loading
+  const c=Math.floor((lng-g.west)/g.post), r=Math.floor((g.north-lat)/g.post);
+  if(c<0||r<0||c>=g.width||r>=g.height) return null;
+  const q=a[r*g.width+c];
+  return q===gp.man.nodata ? null : q*gp.man.scale;
+}
+map.on("mousemove",({lngLat})=>{
+  if(!gridProbe) return;
+  const v=gridValue(gridProbe, lngLat.lng, lngLat.lat);
+  if(v===undefined) return;
+  hudProbe.textContent=`${gridProbe.label} ${v===null ? "\u2014"
+    : (v>0?"+":"")+(v*gridProbe.k).toFixed(gridProbe.dp)+gridProbe.unit}`;
+});
+
 /* ---- optional raster value readout on hover ---- */
 map.on("mousemove",({lngLat})=>{
   if(!probeSpec||!window.MaplibreCOGProtocol) return;
@@ -2217,7 +2289,9 @@ STORY.forEach((s,i)=>{
     const el=document.createElement("section");
     el.className="intro"; el.dataset.idx=i;
     el.innerHTML=`<p class="kicker">${s.label}</p><h1>${s.h1}</h1>
-      <p class="role">${s.role}</p><p class="scrollcue">Scroll to explore</p>`;
+      <p class="role">${s.role}</p>
+      ${s.role2?`<p class="role role2">${s.role2}</p>`:""}
+      <p class="scrollcue">Scroll to explore</p>`;
     narrative.appendChild(el); return;
   }
   const el=document.createElement("section");
@@ -2314,11 +2388,39 @@ function setPins(idx){
   });
 }
 
+/* A chapter may show a photograph over the map instead of the map itself:
+   cover:{src, alt, pos?}. It fades in, and fades out when the chapter is left,
+   revealing the map flying to the next place. If the file is missing the cover
+   removes itself, so the map shows through rather than a broken image. */
+let coverEl=null;
+function clearCover(){
+  if(!coverEl) return;
+  const el=coverEl; coverEl=null;
+  el.classList.add("out");
+  setTimeout(()=>el.remove(), 620);
+}
+function mountCover(c){
+  clearCover();
+  if(!c || !c.src) return;
+  const img=document.createElement("img");
+  img.className="cover";
+  img.alt=c.alt||"";
+  if(c.pos) img.style.objectPosition=c.pos;
+  img.addEventListener("error",()=>{
+    console.warn("[geo-cv] cover not found:", c.src);
+    img.remove(); if(coverEl===img) coverEl=null;
+  });
+  img.src=c.src;
+  mapWrap.appendChild(img);
+  coverEl=img;
+}
+
 function activate(idx){
   if(idx===current) return;
   current=idx;
   const s=STORY[idx];
   clearData();                     // leaving a chapter takes its data off the map
+  mountCover(s.cover);
   Object.values(popups).forEach(p=>{ if(p.isOpen()) p.remove(); });
   setPins(idx);
   map.flyTo(still(Object.assign(flightOpts(s), {center:LL(s.coords), zoom:s.zoom})));
