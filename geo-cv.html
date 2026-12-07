@@ -798,6 +798,17 @@ const STORY = [
             start:"asc", hint:"switch orbit \u00b7 hover for the value \u00b7 click the ring for its time series",
             options:[ {key:"asc",  label:"Ascending",  url:"cv_asc.png"},
                       {key:"desc", label:"Descending", url:"cv_desc.png"} ] },
+          /* Relief shading over the deformation. Listed after the switch so it
+             draws on top; its colours carry alpha, so they darken and lift the
+             colour beneath rather than replacing it. Public AWS terrain tiles,
+             fetched by the viewer's browser. */
+          { type:"dem", hillshade:true, terrain:false,
+            tiles:"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+            encoding:"terrarium", maxzoom:15,
+            attribution:"Terrain: Mapzen Terrain Tiles on AWS (SRTM, GMTED, ETOPO1)",
+            shade:.6, sun:315,
+            shadow:"rgba(0,0,0,0.55)", highlight:"rgba(255,255,255,0.28)",
+            accent:"rgba(0,0,0,0)" },
           // reference area: a star, matching the symbol drawn in the figure
           { type:"geojson", fit:false, data:CUMBRE_REF,
             shape:"star", fill:"#ffffff", stroke:"#0a0d12", iconSize:4,
@@ -1754,8 +1765,20 @@ async function addSpec(spec,i,key){
   }
 
   if(spec.type==="dem"){
-    await ensureCOG();
-    map.addSource(sid,{type:"raster-dem",url:`cog://${spec.url}#dem`,tileSize:256});
+    /* Two sources of elevation:
+         url:"x.tif"                          a COG, read through the COG plugin
+         tiles:"https://…/{z}/{x}/{y}.png"    a tiled DEM, with encoding
+                                              "terrarium" or "mapbox"
+       Tiles need no plugin, so the plugin is only loaded for a COG. */
+    if(spec.tiles){
+      map.addSource(sid,{type:"raster-dem",
+        tiles:[].concat(spec.tiles), encoding:spec.encoding||"terrarium",
+        tileSize:spec.tileSize||256, maxzoom:spec.maxzoom??15,
+        attribution:spec.attribution||""});
+    }else{
+      await ensureCOG();
+      map.addSource(sid,{type:"raster-dem",url:`cog://${spec.url}#dem`,tileSize:256});
+    }
     live.sources.push(sid);
     if(spec.terrain){
       map.setTerrain({source:sid,exaggeration:spec.exaggeration||1.2});
