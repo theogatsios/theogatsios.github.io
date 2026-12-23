@@ -834,8 +834,8 @@ const STORY = [
           ramp:["#ff2a00","#ff9a00","#f2e600","#37d13a","#00c9a7","#1f7ae0","#2b1fd6"],
           min:"\u22125 cm", max:"+5 cm",
           groupLabel:"Symbols",
-          items:[ ["#ffffff","Scatterer with time series","dot"],
-                  ["#e8b15e","Reference area, assumed stable","star"] ],
+          items:[ ["#116ffc","Scatterer with time series","dot"],
+                  ["#ffffff","Reference area, assumed stable","star"] ],
           note:"LOS deformation, cm \u00b7 eruption 19 Sep 2021, after the last acquisition in both stacks"} },
     ] },
 
@@ -854,12 +854,7 @@ const STORY = [
     projects:[
       { name:"Client spatial data infrastructures", when:"Core responsibility",
         body:`Maintenance and customisation of the spatial data infrastructures on
-              which clients operate. The work spans the stack beneath the portal:
-              PostGIS data, service publication through GeoServer, catalogue
-              management in GeoNetwork and pycsw, field data capture via QGIS and
-              QFieldCloud, and format and coordinate-system conversion with GDAL.
-              Responsibilities include data modelling, layer publication,
-              cartographic styling, and user and permission management. Clients
+              which clients operate. Clients
               comprise municipalities and Regions (\u03a0\u03b5\u03c1\u03b9\u03c6\u03ad\u03c1\u03b5\u03b9\u03b5\u03c2),
               departments of ministries, and private companies.`,
         /* Administrative boundaries from the company's own client layer,
@@ -889,13 +884,13 @@ const STORY = [
       { name:"Burned area and Flooded area mapping from the Copernicus Sentinel missions", when:"Occasional",
         body:`Burn scars and severity were delineated from pre/post-fire Sentinel-2 imagery using spectral indices (dNBR), 
               while flood extent was mapped from Sentinel-1 SAR through calibration, speckle filtering, terrain correction and backscatter thresholding.` },
-      { name:"Internal automation software", when:"Ongoing",
+      /*{ name:"Internal automation software", when:"Ongoing",
         body:`Python tooling developed to automate recurring tasks in the above:
               service publication and catalogue maintenance, quality assurance
               checks, format and coordinate conversion, and data ingestion.
               Delivered as command-line utilities, and as PyQt6 desktop
               applications where colleagues require a graphical interface.
-              Proprietary software, used internally.` }
+              Proprietary software, used internally.` }*/
     ],
     details:[
       ["Platform","GET SDI Portal"],
@@ -973,7 +968,7 @@ const STORY = [
     ],
     details:[
       ["Affiliations","Harokopio University of Athens \u00b7 National and Kapodistrian University of Athens"],
-      ["Themes","Volcano deformation \u00b7 Earthquake geodesy \u00b7 Rock instability"],
+      ["Themes","Volcano deformation \u00b7 Remote Sensing \u00b7 Geodesy \u00b7 Geophysics"],
       ["Methods","MT-InSAR (PS/SBAS) \u00b7 GNSS \u00b7 Seismological data"]
     ] },
   { tag:"Beyond work", name:"HOBBIES", title:"Astronomy, astrophotography, sea &amp; sports",
@@ -999,7 +994,7 @@ const STORY = [
     contact:[
       ['mail','<a href="mailto:theogat@protonmail.com">theogat@protonmail.com</a>'],
       ['github','<a href="https://github.com/theogatsios" target="_blank" rel="noopener">github.com/theogatsios</a>'],
-      ['web','<a href="https://theogat.com" target="_blank" rel="noopener">theogat.com</a>']
+      /*['web','<a href="https://theogat.com" target="_blank" rel="noopener">theogat.com</a>']*/
     ] }
 ];
 
