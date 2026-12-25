@@ -423,8 +423,8 @@
     border:1px dashed #2a384a;border-radius:4px;padding:2px 7px;margin-top:14px}
   .contact{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:13px}
   .contact span{color:var(--text-dim)}
-  footer{padding:50px 0 70px;border-top:1px solid var(--line);font-family:"IBM Plex Mono",monospace;
-    font-size:11px;color:#42526a;letter-spacing:.04em}
+  /*footer{padding:50px 0 70px;border-top:1px solid var(--line);font-family:"IBM Plex Mono",monospace;
+    font-size:11px;color:#42526a;letter-spacing:.04em}*/
 
   .chapter,.intro>*{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .chapter.seen,.intro.go>*{opacity:1;transform:none}
@@ -2384,9 +2384,9 @@ STORY.forEach((s,i)=>{
   }
 });
 
-const foot=document.createElement("footer");
+/*const foot=document.createElement("footer");
 foot.innerHTML="Built with MapLibre GL JS + open data · self-hostable static file · replaces the deprecated ArcGIS MapJournal";
-narrative.appendChild(foot);
+narrative.appendChild(foot);*/
 
 /* ---------- scroll → camera ---------- */
 const hudName=document.getElementById("hud-name");
