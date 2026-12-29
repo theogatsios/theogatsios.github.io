@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Line of Sight, a playable CV</title>
-<meta name="claude:search" content="A retro side-scrolling platform game that doubles as the CV of a GIS and remote sensing engineer. The player runs and jumps through six stages, from field geology to a volcano, a city and a village under star trails, opens crates holding CV facts, finds six hidden papers and uses a satellite radar pulse to reveal invisible platforms. A summary of that part of the CV follows each stage, and players can add a name to a scoreboard. Pixel art in a red arcade cabinet, with the full CV below as coloured rock layers. Arcade, platformer, resume game.">
+<meta name="claude:search" content="A retro side-scrolling platform game that doubles as the CV of a GIS and remote sensing engineer. The player runs and jumps through six stages, from field geology to a volcano, a city and a village under star trails, opens crates holding CV facts, finds six hidden papers and uses a satellite radar pulse to reveal invisible platforms. A summary of that part of the CV follows each stage, and players can add a name to a scoreboard. Pixel art across the full page width, with the full CV below as coloured rock layers. Arcade, platformer, resume game.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--sky:#0f3a44;--ink:#14191c;--red:#d6361f;--red2:#9f2112;--yel:#ffe04a;--px:"Pixelify Sans","Courier New",monospace}
+:root{color-scheme:dark;--sky:#0f3a44;--ink:#14191c;--yel:#ffe04a;--px:"Pixelify Sans","Courier New",monospace}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--sky);color:#fff;font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--px);line-height:1.05;margin:0;text-wrap:balance}
@@ -21,17 +21,14 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #a88a00}
 </head>
 <body>
 <style>
-.top{padding:16px 16px 30px}
-.cab{--w:min(1040px,100%,calc((100vh - 235px)*1.78));width:max(var(--w),min(100%,560px));margin:auto;background:var(--red);border-radius:18px 18px 10px 10px;box-shadow:inset 0 5px 0 #f26a52,inset 0 -10px 0 var(--red2),0 14px 0 #08252c;padding:0 16px 24px}
-.mar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:16px 4px 12px}
-.mar h1{font-size:clamp(32px,5vw,46px);color:var(--yel);text-shadow:0 3px 0 var(--red2)}
-.fr{height:10px;margin:0 -16px;background:repeating-linear-gradient(90deg,#ff2a00 0 12px,#ff9a00 0 24px,#f2e600 0 36px,#37d13a 0 48px,#00c9a7 0 60px,#1f7ae0 0 72px,#2b1fd6 0 84px)}
-.bez{background:var(--ink);margin-top:14px;border-radius:10px;padding:0 10px 10px}
-.hud{display:flex;flex-wrap:wrap;align-items:center;gap:2px 13px;min-height:44px;padding:6px 4px;font:500 16px/1.2 var(--px)}
+.cab{background:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:2px 13px;min-height:44px;padding:6px 16px;font:500 16px/1.2 var(--px)}
 .hud b{font-weight:700;color:var(--yel);flex:1 1 auto}
 .hud span{white-space:nowrap;font-variant-numeric:tabular-nums}
 #bar{display:inline-block;width:64px;height:10px;background:#3b464b;vertical-align:0;margin-left:6px}#bar i{display:block;height:100%;width:100%;background:#00c9a7}
-.scr{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+/* full page width; as tall as fits with the status bar, notebook and controls in view */
+.scr{position:relative;height:max(300px,min(56.25vw,100vh - 206px));overflow:hidden;background:#000}
 canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
 #ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:12px;background:#0b1518ab;overflow:auto}
 #ov[hidden]{display:none}
@@ -40,22 +37,22 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-acti
 #ov a{color:#8ff0e2}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .row .n{min-width:44px;padding:0;background:#fff;box-shadow:0 4px 0 #8b9a9f}
-#note{min-height:86px;margin:10px 0 0;background:#fff8d2;color:var(--ink);padding:10px 14px;border-radius:4px;line-height:1.38}
+#note{min-height:86px;margin:0;background:#fff8d2;color:var(--ink);padding:10px 16px;line-height:1.38}
 #note b{font:700 18px/1.2 var(--px);display:block}
-.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:14px 4px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 16px 14px}
 .ctl p{margin:0;flex:1 1 300px;line-height:1.7}
 kbd{font:700 14px/1 var(--px);background:#fff;color:var(--ink);padding:3px 7px;border-radius:3px}
 .ctl button{font-size:16px;padding:0 14px}
-#pad{display:none;justify-content:space-between;gap:8px;padding-top:14px}
+#pad{display:none;justify-content:space-between;gap:8px;padding:14px 16px 0}
 #dp{touch-action:none}#pad button{width:68px;height:68px;padding:0;border-radius:50%;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #pad div{display:flex;gap:10px}#pad .r{background:#00c9a7;box-shadow:0 4px 0 #007a66}
 @media(pointer:coarse){#pad{display:flex}.keys,#bF{display:none}}
-.bez:fullscreen{margin:0;border-radius:0;display:flex;flex-direction:column;justify-content:center}.bez:fullscreen .scr{width:min(100%,calc((100vh - 160px)*1.77));margin:0 auto}.bez:fullscreen #note{min-height:86px}
-@media(max-width:600px){.top{padding:0 0 24px}.cab{border-radius:0;padding:0 10px 24px;width:100%}.fr{margin:0 -10px}.mar{padding-top:12px}.scr{aspect-ratio:10/9}.bez{padding:0 6px 6px}.hud{font-size:15px;gap:2px 12px}.hud b{flex-basis:100%}#note{min-height:128px}#pad button{width:62px;height:62px}}
+.bez:fullscreen{display:flex;flex-direction:column}.bez:fullscreen .scr{flex:1;height:auto;min-height:0}
+@media(max-width:600px){.scr{height:auto;aspect-ratio:10/9}.hud{font-size:15px;gap:2px 12px}.hud b{flex-basis:100%}#note{min-height:128px}#pad button{width:62px;height:62px}}
 /* stage summary */
-.sum .scr{aspect-ratio:auto}.sum canvas{position:absolute;inset:0}.sum #note{display:none}
-.sum #ov{position:relative;inset:auto;display:block;justify-items:stretch;align-content:normal;text-align:left;padding:clamp(16px,3vw,30px);background:var(--c);color:var(--i);min-height:min(56vw,540px)}
-.sum #ov h2{color:inherit;text-shadow:none;font-size:clamp(28px,4vw,42px);outline:0}.sum #ov p{max-width:none;text-shadow:none}.sum #ov a{color:inherit;overflow-wrap:anywhere}
+.sum .scr{aspect-ratio:auto;height:auto}.sum canvas{position:absolute;inset:0}.sum #note{display:none}
+.sum #ov{position:relative;inset:auto;display:block;justify-items:stretch;align-content:normal;text-align:left;padding:clamp(16px,3vw,30px);background:var(--c);color:var(--i);min-height:max(300px,min(56.25vw,100vh - 120px))}
+.sum #ov>*{max-width:1140px;margin-inline:auto!important}.sum #ov h2{color:inherit;text-shadow:none;font-size:clamp(28px,4vw,42px);outline:0}.sum #ov div p,.sum #ov form p{max-width:none}.sum #ov p{text-shadow:none}.sum #ov a{color:inherit;overflow-wrap:anywhere}
 .sum .org{font-weight:700;margin-top:6px!important}
 .sum dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 32px;margin:18px 0}
 .sum dt{font:700 19px/1.2 var(--px)}.sum dd{margin:3px 0 0;line-height:1.4}
@@ -68,7 +65,7 @@ kbd{font:700 14px/1 var(--px);background:#fff;color:var(--ink);padding:3px 7px;b
 @media(pointer:coarse){
  body.on{overflow:hidden}
  .on .cab{position:fixed;inset:0;z-index:9;width:100%;border-radius:0;padding:0;display:flex;flex-direction:column;box-shadow:none}
- .on .mar,.on .fr,.on .ctl{display:none}.on #pz{display:block}
+ .on .ctl{display:none}.on #pz{display:block}
  .on .bez{flex:1;margin:0;border-radius:0;padding:0;display:flex;flex-direction:column;min-height:0}
  .on .hud{position:relative;padding:6px 92px 6px 10px}.on .hud b{flex:1 1 100%}.on #pz{position:absolute;right:8px;top:6px}
  .on .scr{flex:0 1 auto;width:100%}
@@ -89,10 +86,9 @@ kbd{font:700 14px/1 var(--px);background:#fff;color:var(--ink);padding:3px 7px;b
 }
 </style>
 <main>
-<section class="top">
+<h1 class="vh">Line of Sight</h1>
+<section>
  <div class="cab">
-  <div class="mar"><h1>Line of Sight</h1></div>
-  <div class="fr"></div>
   <div class="bez">
    <div class="hud"><b id="hS">Choose a stage</b><span id="hH">Health 3/3</span><span id="hK">Time 0:00</span><span id="hT">Points 0</span><span id="hC">Samples 0</span><span id="hP">Papers 0/6</span><span>Radar<span id="bar"><i></i></span></span><button id="pz">Pause</button></div>
    <div class="scr" id="scr"><canvas id="cv" role="img" aria-label="Platform game screen"></canvas><div id="ov"></div></div>
@@ -432,11 +428,11 @@ function draw(){
 const keys={};let pad={};
 const inp=()=>({l:keys.ArrowLeft||keys.KeyA||pad.l,r:keys.ArrowRight||keys.KeyD||pad.r,j:keys.Space||keys.ArrowUp||keys.KeyW||pad.j,x:keys.KeyX||keys.KeyE||keys.ShiftLeft||pad.x});
 const ui=()=>{document.body.classList.toggle('on',mode!='title');document.body.classList.toggle('ovr',mode!='play');document.body.classList.toggle('sum',mode=='clear'||mode=='board');size()};
-function size(){const b=$('scr').getBoundingClientRect();VW=Math.max(240,Math.min(520,Math.round(VH*b.width/b.height)))||384;cv.width=VW*K;cv.height=VH*K;if(S)draw()}
+function size(){const b=$('scr').getBoundingClientRect();VW=Math.max(240,Math.min(760,Math.round(VH*b.width/b.height)))||384;cv.width=VW*K;cv.height=VH*K;if(S)draw()}
 function load(i){lv=i;S=build(i);art=scenery(i,S.w,S.m);cam=0;parts=[];beat=0}
 const picks=()=>'<div class="row">'+CV.map((c,i)=>`<button class="n" data-go="${i}" aria-label="Stage ${i+1}, ${c.s}">${i+1}</button>`).join('')+'</div>';
 function show(h){$('ov').innerHTML=h;$('ov').hidden=false;const b=$('ov').querySelector('[data-main]');if(b&&mode=='pause')b.focus({preventScroll:true});ui()}
-function title(){mode='title';load(3);cam=130;S.h.x=-99;S.E=[];show(`<h2>Six stages, one career</h2><p>Open the crates, find the six papers and reach the survey pillar. The faster you finish, the more your points are worth.</p><button data-main data-go="0">Start the expedition</button>${picks()}<button data-board>Scoreboard</button>`);say('Field notebook','Each crate you open writes a line of the CV here.')}
+function title(){mode='title';load(3);cam=130;S.h.x=-99;S.E=[];show(`<h2>Line of Sight</h2><p>Open the crates, find the six papers and reach the survey pillar. The faster you finish, the more your points are worth.</p><button data-main data-go="0">Start the expedition</button>${picks()}<button data-board>Scoreboard</button>`);say('Field notebook','Each crate you open writes a line of the CV here.')}
 function begin(i){audio();load(i);mode='play';const c=CV[i];$('ov').hidden=true;say(`Stage ${i+1}: ${c.t}`,`${c.o}. ${c.go}`);hud();ui();if(document.activeElement)document.activeElement.blur();const r=$('scr').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight+60)document.querySelector('.bez').scrollIntoView({block:'start'})}
 function pause(){if(mode=='play'&&!S.done){mode='pause';show(`<h2>Paused</h2><button data-main data-res>Resume</button><div class="row"><button data-go="${lv}">Restart stage</button><button data-snd>${soundOn?"Sound on":"Sound off"}</button><button data-title>Leave game</button></div>`)}else if(mode=='pause')resume()}
 function resume(){mode='play';for(const k in keys)keys[k]=0;$('ov').hidden=true;ui();document.activeElement?.blur()}
