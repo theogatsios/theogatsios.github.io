@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css" crossorigin="anonymous" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,300..900;1,7..72,400&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -37,7 +37,7 @@
 
   /* ---------- HUD + RAIL ---------- */
   .hud{position:absolute;left:18px;bottom:26px;z-index:5;
-    font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--text-dim);
+    font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:11px;color:var(--text-dim);
     background:rgba(10,15,22,.62);backdrop-filter:blur(6px);
     border:1px solid var(--line);border-radius:6px;padding:9px 12px;letter-spacing:.02em;
     line-height:1.6;pointer-events:none}
@@ -45,6 +45,18 @@
   .hud .crs{color:#566374}
   .rail{position:fixed;top:0;left:0;height:3px;width:0;z-index:1000;
     background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width .25s ease}
+
+  /* ---------- LANGUAGE TOGGLE ---------- */
+  .lang{position:fixed;top:14px;left:calc(42% - 14px);transform:translateX(-100%);z-index:1001;
+    display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:6px;
+    background:rgba(10,15,22,.78);backdrop-filter:blur(6px)}
+  .lang button{font:500 10.5px/1 "IBM Plex Mono","Noto Sans Mono",monospace;letter-spacing:.12em;
+    color:var(--text-dim);background:transparent;border:0;border-radius:4px;padding:6px 8px;
+    cursor:pointer;transition:color .2s,background .2s}
+  .lang button:hover{color:var(--gold)}
+  .lang button[aria-pressed="true"]{color:#0a0f16;background:var(--gold)}
+  .lang button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  @media (max-width:900px){ .lang{top:auto;bottom:14px;left:auto;right:14px;transform:none} }
 
   /* ---------- MARKERS ---------- */
   .pin-hit{width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;
@@ -86,18 +98,18 @@
   .maplibregl-popup-anchor-top-right .maplibregl-popup-tip{border-bottom-color:var(--panel-2)!important}
   .maplibregl-popup-anchor-left .maplibregl-popup-tip{border-right-color:var(--panel-2)!important}
   .maplibregl-popup-anchor-right .maplibregl-popup-tip{border-left-color:var(--panel-2)!important}
-  .pc-eyebrow{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.22em;
+  .pc-eyebrow{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:10px;letter-spacing:.22em;
     text-transform:uppercase;color:var(--gold-soft);margin:0 0 6px}
-  .pc h4{font-family:"Fraunces",serif;font-weight:600;font-size:18px;line-height:1.12;
+  .pc h4{font-family:"Fraunces","Literata",serif;font-weight:600;font-size:18px;line-height:1.12;
     margin:0 0 7px;color:#eef2f8}
   .pc p{font-size:13px;line-height:1.5;color:var(--text-dim);margin:0}
   .pc .prs{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;
-    font-family:"IBM Plex Mono",monospace;font-size:11px}
+    font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:11px}
   .pc .prs dt{color:#5a6a7d;letter-spacing:.08em;text-transform:uppercase;font-size:9.5px;
     padding-top:1px}
   .pc .prs dd{margin:0;color:var(--text)}
   .pc h4.fp{font-size:15px;margin:0 0 9px;color:var(--gold)}
-  .pc .pc-meta{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#566374;margin-top:9px}
+  .pc .pc-meta{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:11px;color:#566374;margin-top:9px}
   /* popup logo: smaller, and kept clear of the close button */
   .pc{--logo-h:19px}
   .pc .logo{margin:0 0 10px}
@@ -112,9 +124,9 @@
 
   /* ---------- NARRATIVE ---------- */
   .intro{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0}
-  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.32em;
+  .kicker{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:12px;letter-spacing:.32em;
     text-transform:uppercase;color:var(--gold-soft);margin:0 0 18px}
-  .intro h1{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(40px,5.2vw,76px);
+  .intro h1{font-family:"Fraunces","Literata",serif;font-weight:900;font-size:clamp(40px,5.2vw,76px);
     line-height:.98;margin:0 0 10px;color:#f3f6fb;letter-spacing:-.01em}
   .intro h1 .em{font-style:italic;font-weight:400;color:var(--gold)}
   .intro .role{font-size:clamp(16px,1.5vw,20px);color:var(--text-dim);margin:0 0 28px;font-weight:300}
@@ -122,17 +134,17 @@
      the 28px only under the pair */
   .intro .role:has(+ .role2){margin-bottom:6px}
   .intro .role2{margin-top:0}
-  .scrollcue{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;
+  .scrollcue{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:11px;letter-spacing:.18em;
     color:var(--text-dim);text-transform:uppercase;display:flex;align-items:center;gap:10px}
   .scrollcue:after{content:"";width:1px;height:34px;background:linear-gradient(var(--gold),transparent);
     display:inline-block;animation:drop 1.8s ease-in-out infinite}
   @keyframes drop{0%,100%{opacity:.3;transform:translateY(-4px)}50%{opacity:1;transform:translateY(4px)}}
 
   .chapter{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:60px 0;border-top:1px solid var(--line)}
-  .chapter .tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;
+  .chapter .tag{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:11px;letter-spacing:.2em;
     text-transform:uppercase;color:var(--gold-soft);display:flex;gap:14px;align-items:baseline;margin:0 0 14px}
   .chapter .tag .num{color:#42526a}
-  .chapter h2{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(26px,3vw,40px);
+  .chapter h2{font-family:"Fraunces","Literata",serif;font-weight:600;font-size:clamp(26px,3vw,40px);
     line-height:1.04;margin:0 0 18px;color:#eef2f8;letter-spacing:-.01em}
   .chapter p{font-size:16px;line-height:1.72;color:var(--text);max-width:34em;margin:0 0 14px;font-weight:300}
 
@@ -158,7 +170,7 @@
   .logolink:hover{border-bottom:0}
   .logolink:hover .logo{opacity:1}
   .logolink:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:2px}
-  .chapter .meta{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--text-dim);margin-top:6px;letter-spacing:.02em}
+  .chapter .meta{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:12px;color:var(--text-dim);margin-top:6px;letter-spacing:.02em}
   .chapter .meta b{color:var(--gold-soft);font-weight:500}
   /* logo + meta on one line; wraps to two if the logo is wide or space is tight */
   .metarow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;
@@ -173,11 +185,11 @@
     /* scales whatever h was configured, instead of overriding it outright */
     .logo{height:calc(var(--logo-h,28px) * .72)}
   }
-  .hint{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#566374;margin-top:4px}
+  .hint{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:11px;color:#566374;margin-top:4px}
 
   /* ---------- EXPANDABLE DETAIL (thesis / projects / key-value rows) ---------- */
   .more{margin-top:20px;max-width:34em}
-  .more-btn{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+  .more-btn{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:11px;letter-spacing:.14em;
     text-transform:uppercase;color:var(--gold-soft);background:transparent;
     border:1px solid var(--line);border-radius:5px;padding:7px 13px;cursor:pointer;
     display:inline-flex;align-items:center;gap:10px;transition:border-color .2s,color .2s}
@@ -195,9 +207,9 @@
   /* NOTE: `.chapter p` is (0,1,1) and would beat a bare `.pbody` class, so every
      paragraph rule below is scoped to .more-inner to raise it to (0,2,0). */
   .dblock+.dblock{margin-top:24px}
-  .more-inner .dlabel{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.22em;
+  .more-inner .dlabel{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:10px;letter-spacing:.22em;
     text-transform:uppercase;color:var(--gold-soft);margin:0 0 11px;max-width:none}
-  .more-inner .dtitle{font-family:"Fraunces",serif;font-weight:600;font-size:17px;line-height:1.25;
+  .more-inner .dtitle{font-family:"Fraunces","Literata",serif;font-weight:600;font-size:17px;line-height:1.25;
     color:#eef2f8;margin:0 0 6px}
   .more-inner .dbody{font-size:14.5px;line-height:1.65;color:var(--text-dim);margin:0}
 
@@ -209,7 +221,7 @@
   .more-inner .pname{font-size:15px;color:#e6ecf5;margin:0 0 4px;font-weight:400;line-height:1.35}
   .more-inner .pname a{color:#e6ecf5}
   .more-inner .pname a:hover{color:var(--cyan);border-color:var(--cyan)}
-  .pwhen{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:#566374;
+  .pwhen{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:10.5px;color:#566374;
     margin-left:10px;letter-spacing:.06em}
   .more-inner .pbody{font-size:13.5px;line-height:1.62;color:var(--text-dim);margin:0}
 
@@ -231,7 +243,7 @@
   .more-inner .dtitle .play:hover{color:var(--cyan)}
   .more-inner .dtitle .play[aria-pressed="true"]{color:var(--gold)}
   .more-inner .dtitle .play .glyph{width:15px;height:15px}
-  .more-inner .plink{font-family:"IBM Plex Mono",monospace;font-size:11px;margin:6px 0 0}  .more-inner .pstatus{font-family:"IBM Plex Mono",monospace;font-size:11px;margin:6px 0 0;
+  .more-inner .plink{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:11px;margin:6px 0 0}  .more-inner .pstatus{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:11px;margin:6px 0 0;
     color:#566374;letter-spacing:.04em}
   .more-inner .pstatus.err{color:#d98a7a}
   .pstatus .dot{display:inline-block;width:5px;height:5px;border-radius:50%;
@@ -240,10 +252,10 @@
 
   /* ---------- LEGEND ---------- */
   .legend{position:absolute;left:18px;top:18px;z-index:5;min-width:132px;max-width:214px;
-    font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--text-dim);
+    font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:10.5px;color:var(--text-dim);
     background:rgba(10,15,22,.72);backdrop-filter:blur(6px);border:1px solid var(--line);
     border-radius:6px;padding:10px 12px 11px;pointer-events:none;letter-spacing:.02em}
-  .legend h5{margin:0 0 8px;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  .legend h5{margin:0 0 8px;font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:10px;
     letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);font-weight:500}
   .legend .bar{height:7px;border-radius:2px;margin-bottom:5px}
   .legend .ends{display:flex;justify-content:space-between;color:#6b7b8f}
@@ -278,7 +290,7 @@
     display:flex;flex-direction:column;gap:10px;align-items:stretch;
     background:rgba(10,15,22,.86);backdrop-filter:blur(7px);border:1px solid var(--line);
     border-radius:8px;padding:12px 16px 14px;box-shadow:0 8px 26px rgba(0,0,0,.5);
-    font-family:"IBM Plex Mono",monospace}
+    font-family:"IBM Plex Mono","Noto Sans Mono",monospace}
   .tomo .fields{display:flex;gap:5px;justify-content:center}
   .tomo .fields button{font:inherit;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
     color:var(--text-dim);background:transparent;border:1px solid var(--line);
@@ -306,19 +318,19 @@
   .tsc .ax{stroke:#46586c;stroke-width:.8;stroke-dasharray:3 3}
   .tsc .fr{stroke:#46586c;stroke-width:.8}
   .tsc .gr{stroke:#26313d;stroke-width:.6}
-  .tsc .tl{fill:#6b7b8f;font-family:"IBM Plex Mono",monospace;font-size:8.5px}
+  .tsc .tl{fill:#6b7b8f;font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:8.5px}
   .tsc .rot{font-size:8px}
-  .tsc .at{fill:var(--gold-soft);font-family:"IBM Plex Mono",monospace;
+  .tsc .at{fill:var(--gold-soft);font-family:"IBM Plex Mono","Noto Sans Mono",monospace;
     font-size:9px;letter-spacing:.08em}
   .tsc .evl{stroke:#ff5a2b;stroke-width:1.2;stroke-dasharray:4 3}
-  .tsc .evt{fill:#ff5a2b;font-family:"IBM Plex Mono",monospace;font-size:8.5px;
+  .tsc .evt{fill:#ff5a2b;font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:8.5px;
     letter-spacing:.12em;text-transform:uppercase}
   .tsc .lead{fill:#ff5a2b;fill-opacity:.1}
-  .tsc .lt{fill:#ff8a63;font-family:"IBM Plex Mono",monospace;font-size:8px}
+  .tsc .lt{fill:#ff8a63;font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:8px}
   .tsc .thr{stroke:#e8b15e;stroke-width:.8;stroke-dasharray:5 4;opacity:.75}
-  .tsc .thl{fill:var(--gold-soft);font-family:"IBM Plex Mono",monospace;font-size:8px}
+  .tsc .thl{fill:var(--gold-soft);font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:8px}
   .tsc .ons{fill:none;stroke:var(--gold);stroke-width:1.6}
-  .tsc .onl{fill:var(--gold);font-family:"IBM Plex Mono",monospace;font-size:8px}
+  .tsc .onl{fill:var(--gold);font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:8px}
   .pc .tsc{margin:0 0 6px;cursor:zoom-in}
   .pc .tsc:hover .ts{stroke:#8fe3e9}
 
@@ -326,7 +338,7 @@
     background:#0a0f16;animation:sceneIn .28s ease}
   .chart-bar{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:9px 13px;
     border-bottom:1px solid var(--line);background:rgba(10,15,22,.96);
-    font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--text-dim)}
+    font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:11px;color:var(--text-dim)}
   .chart-bar .st{color:var(--gold-soft);text-transform:uppercase;letter-spacing:.18em;font-size:10px}
   .chart-bar .cap{color:var(--gold);letter-spacing:.03em}
   .chart-bar .sp{margin-left:auto;display:flex;gap:10px;align-items:center}
@@ -349,7 +361,7 @@
   .tsc .hl line{stroke:#fff;stroke-width:.7;stroke-dasharray:3 3;opacity:.5}
   .chart-tip{position:absolute;z-index:3;pointer-events:none;min-width:154px;
     background:rgba(8,12,18,.94);border:1px solid var(--line);border-radius:6px;
-    padding:8px 10px;font-family:"IBM Plex Mono",monospace;font-size:10px;
+    padding:8px 10px;font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:10px;
     color:var(--text-dim);box-shadow:0 6px 18px rgba(0,0,0,.5);line-height:1.5}
   .chart-tip b{display:block;color:var(--gold);font-weight:500;margin-bottom:4px;
     font-size:10.5px}
@@ -357,8 +369,8 @@
   .chart-tip em{color:#eaf2ff;font-style:normal}
   .chart-tip .ix{color:#4d5a6b;margin-top:3px}
   .chart-hint{flex:0 0 auto;margin:0;padding:5px 0 9px;text-align:center;
-    font-family:"IBM Plex Mono",monospace;font-size:9.5px;color:#5a6a7d;letter-spacing:.06em}
-  .pc .pcap{font-family:"IBM Plex Mono",monospace;font-size:9.5px;color:#5a6a7d;
+    font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:9.5px;color:#5a6a7d;letter-spacing:.06em}
+  .pc .pcap{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:9.5px;color:#5a6a7d;
     letter-spacing:.04em;margin:0 0 8px}
 
   /* ---------- 3D SCENE OVERLAY ----------
@@ -370,7 +382,7 @@
      and MapLibre's zoom control the bottom-right */
   .scene-launch{position:absolute;right:18px;top:18px;z-index:6;
     display:inline-flex;align-items:center;gap:9px;cursor:pointer;
-    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+    font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:11px;letter-spacing:.14em;
     text-transform:uppercase;color:var(--gold);background:rgba(10,15,22,.84);
     backdrop-filter:blur(6px);border:1px solid var(--gold-soft);border-radius:6px;
     padding:9px 15px;box-shadow:0 6px 22px rgba(0,0,0,.45);
@@ -385,7 +397,7 @@
   @keyframes sceneIn{from{opacity:0}to{opacity:1}}
   .scene-bar{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:9px 13px;
     border-bottom:1px solid var(--line);background:rgba(10,15,22,.96);
-    font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--text-dim);
+    font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:11px;color:var(--text-dim);
     letter-spacing:.05em}
   .scene-bar .st{color:var(--gold-soft);text-transform:uppercase;letter-spacing:.18em;font-size:10px}
   .scene-bar .sp{margin-left:auto;display:flex;gap:15px;align-items:center}
@@ -406,7 +418,7 @@
   }
 
   .drows{margin:0;display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:9px 20px}
-  .drows dt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+  .drows dt{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:10.5px;letter-spacing:.1em;
     text-transform:uppercase;color:#5a6a7d;padding-top:3px}
   .drows dd{margin:0;font-size:14px;line-height:1.6;color:var(--text)}
   @media (max-width:900px){
@@ -417,13 +429,13 @@
     .more-panel,.more-btn .chev{transition:none}
   }
   .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:34em}
-  .stack span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--text);
+  .stack span{font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:12px;color:var(--text);
     border:1px solid var(--line);background:var(--panel-2);border-radius:5px;padding:5px 10px}
-  .edit{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:#5a6a7d;
+  .edit{display:inline-block;font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:10.5px;color:#5a6a7d;
     border:1px dashed #2a384a;border-radius:4px;padding:2px 7px;margin-top:14px}
-  .contact{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:13px}
+  .contact{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px;font-family:"IBM Plex Mono","Noto Sans Mono",monospace;font-size:13px}
   .contact span{color:var(--text-dim)}
-  footer{padding:50px 0 70px;border-top:1px solid var(--line);font-family:"IBM Plex Mono",monospace;
+  footer{padding:50px 0 70px;border-top:1px solid var(--line);font-family:"IBM Plex Mono","Noto Sans Mono",monospace;
     font-size:11px;color:#42526a;letter-spacing:.04em}
 
   .chapter,.intro>*{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
@@ -442,6 +454,7 @@
 </head>
 <body>
 <div class="rail" id="rail"></div>
+<div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="el" lang="el">ΕΛ</button></div>
 
 <div class="stage">
   <div class="narrative" id="narrative"></div>
@@ -955,7 +968,6 @@ const STORY = [
               Land 13(4), 485.`,
         link:"https://doi.org/10.3390/land13040485",
         status:"co-author \u00b7 Land", },
-      ,
       { name:"Volcano monitoring \u2014 La Palma and Santorini", when:"2025 - Book chapter",
         body:`Castro-Melgar I., Gatsios T., Prudencio J., Ib\u00e1\u00f1ez J.M.,
               Lekkas E., Parcharidis I. \u2014 Volcano Monitoring: Using SAR
@@ -997,6 +1009,415 @@ const STORY = [
       /*['web','<a href="https://theogat.com" target="_blank" rel="noopener">theogat.com</a>']*/
     ] }
 ];
+
+/* =========================================================================
+   LANGUAGES
+   STORY above is the English text. Each other language is a set of
+   overrides on top of it, so anything not translated falls back to English
+   rather than breaking the page.
+
+   I18N.<lang>.chapters  keyed by the chapter's English `name`. Any of
+       label h1 role role2 tag name title body pop meta moreLabel projectsLabel
+       details (whole array), thesis:{title,body,label},
+       projects:{<index>:{name,body,when,status}}
+   I18N.<lang>.ui        exact English string -> translation. Covers buttons,
+       hints, legends, popup labels and load statuses, wherever they are
+       written in the story or in the code below.
+
+   The language comes from ?lang=el, then the reader's last choice, then the
+   browser language. The EN / ΕΛ toggle swaps it in place without a reload.
+   ========================================================================= */
+const I18N = {
+  el:{
+    locale:"el-GR",
+    docTitle:"Θεόδωρος Γάτσιος — Γεωχωρικό βιογραφικό",
+    ui:{
+      "This map needs WebGL":"Ο χάρτης χρειάζεται WebGL",
+      "WEBGL_HELP":"Ο φυλλομετρητής σας δεν μπόρεσε να ξεκινήσει WebGL, οπότε ο διαδραστικός χάρτης δεν μπορεί να σχεδιαστεί. Ενεργοποιήστε την <b>επιτάχυνση γραφικών (hardware acceleration)</b> στις ρυθμίσεις και επανεκκινήστε τον, ή ανοίξτε τη σελίδα σε άλλο φυλλομετρητή.",
+      // narrative
+      "Scroll to explore":"Κυλήστε για να εξερευνήσετε",
+      "Read more":"Περισσότερα",
+      "Close":"Κλείσιμο",
+      "close":"κλείσιμο",
+      "Thesis":"Διπλωματική",
+      "Selected work":"Επιλεγμένα έργα",
+      "Show this data on the map":"Εμφάνιση των δεδομένων στον χάρτη",
+      "read it":"ανάγνωση",
+      "source":"πηγή",
+      // load status
+      "loading":"φόρτωση",
+      "on the map":"στον χάρτη",
+      "could not load":"η φόρτωση απέτυχε",
+      "72 stations · 139 events · 8 depth slices":"72 σταθμοί · 139 σεισμοί · 8 τομές βάθους",
+      "Team 7 — Mariza, Nafsika, Ioanna, Giorgos, Triantafyllos, Thodoris":"Ομάδα 7 — Μαρίζα, Ναυσικά, Ιωάννα, Γιώργος, Τριαντάφυλλος, Θοδωρής",
+      "23 609 scatterers · 56 faults · 19 units":"23 609 σκεδαστές · 56 ρήγματα · 19 ενότητες",
+      "SBAS · ascending 05/05–14/09/2021 · descending 01/05–16/09/2021":"SBAS · ανιούσα 05/05–14/09/2021 · κατιούσα 01/05–16/09/2021",
+      "5 municipalities · 430 000 residents":"5 δήμοι · 430 000 κάτοικοι",
+      // 3D scenes
+      "3D Scene":"3D σκηνή",
+      "3D scene":"3D σκηνή",
+      "Open the 3D model":"Άνοιγμα του 3D μοντέλου",
+      "new tab":"νέα καρτέλα",
+      "Delvino — 3D scene":"Δέλβινο — 3D σκηνή",
+      "Vari, Syros — Team 7":"Βάρη, Σύρος — Ομάδα 7",
+      "Argos — 3D scene":"Άργος — 3D σκηνή",
+      // tomography
+      "Delvina":"Δέλβινο",
+      "perturbation from the 1-D model":"διαταραχή ως προς το μονοδιάστατο μοντέλο",
+      "absolute ratio":"απόλυτος λόγος",
+      "Depth slice":"Τομή βάθους",
+      "drag for depth · slices fade where rays did not sample":"σύρετε για βάθος · οι τομές σβήνουν όπου δεν πέρασαν ακτίνες",
+      // legends
+      "Symbols":"Σύμβολα",
+      "Seismic station (72)":"Σεισμολογικός σταθμός (72)",
+      "Earthquake (139), sized by magnitude":"Σεισμός (139), κλιμακωμένος κατά μέγεθος",
+      "Focal depth":"Εστιακό βάθος",
+      "Vari, Syros":"Βάρη, Σύρος",
+      "Formations":"Σχηματισμοί",
+      "Alluvial fans":"Αλλουβιακά ριπίδια",
+      "Marble":"Μάρμαρα",
+      "Blueschist":"Γλαυκοφανιτικός σχιστόλιθος",
+      "Mica schist":"Μαρμαρυγιακός σχιστόλιθος",
+      "Toffitic schist":"Τοφφιτικός σχιστόλιθος",
+      "Quartzite":"Χαλαζίτες",
+      "Topography":"Τοπογραφία",
+      "Contours, 5 m":"Ισοϋψείς, 5 m",
+      "Mapped at 1:5.000 · EPSG:2100":"Χαρτογράφηση σε κλίμακα 1:5.000 · EPSG:2100",
+      "Argos basin":"Λεκάνη Άργους",
+      "LOS rate, mm/yr":"Ρυθμός LOS, mm/έτος",
+      "Mapped fault":"Χαρτογραφημένο ρήγμα",
+      "Lithology":"Λιθολογία",
+      "Limestone & dolomite":"Ασβεστόλιθοι & δολομίτες",
+      "Flysch & clastics":"Φλύσχης & κλαστικά",
+      "Conglomerate":"Κροκαλοπαγή",
+      "Marl & sandstone":"Μάργες & ψαμμίτες",
+      "Schist":"Σχιστόλιθοι",
+      "Quaternary cover":"Τεταρτογενείς αποθέσεις",
+      "23 609 scatterers · formations after IGME, patterns after FGDC-STD-013":"23 609 σκεδαστές · σχηματισμοί κατά ΙΓΜΕ, διαγραμμίσεις κατά FGDC-STD-013",
+      "Scatterer with time series":"Σκεδαστής με χρονοσειρά",
+      "Reference area, assumed stable":"Περιοχή αναφοράς, θεωρείται σταθερή",
+      "LOS deformation, cm · eruption 19 Sep 2021, after the last acquisition in both stacks":"Παραμόρφωση LOS, cm · έκρηξη 19 Σεπ 2021, μετά την τελευταία λήψη και των δύο στοιβών",
+      "Clients":"Πελάτες",
+      "Municipality served":"Δήμος-πελάτης",
+      // feature popups
+      "Origin time":"Χρόνος γένεσης",
+      " UTC":" UTC",
+      "Magnitude":"Μέγεθος",
+      "Phases":"Φάσεις",
+      "RMS residual":"Υπόλοιπο RMS",
+      "Tectonic unit":"Τεκτονική ενότητα",
+      "Age":"Ηλικία",
+      "Deformation rate":"Ρυθμός παραμόρφωσης",
+      "Uncertainty":"Αβεβαιότητα",
+      " mm/yr":" mm/έτος",
+      " ±mm/yr":" ±mm/έτος",
+      "{v} mm/yr":"{v} mm/έτος",
+      "Position":"Θέση",
+      "Time-series scatterer":"Σκεδαστής χρονοσειράς",
+      "Reference area":"Περιοχή αναφοράς",
+      "Population (2021)":"Πληθυσμός (2021)",
+      "Area":"Έκταση",
+      // La Palma switch and charts
+      "Ascending":"Ανιούσα",
+      "Descending":"Κατιούσα",
+      "switch orbit · hover for the value · click the ring for its time series":"αλλαγή τροχιάς · περάστε τον δείκτη για την τιμή · πατήστε τον κύκλο για τη χρονοσειρά",
+      "LOS displacement · digitised from the SBAS inset":"Μετατόπιση LOS · ψηφιοποιημένη από το ένθετο SBAS",
+      "click the plot to open it larger":"πατήστε το γράφημα για μεγέθυνση",
+      "Displacement":"Μετατόπιση",
+      "Date":"Ημερομηνία",
+      "swarm":"σμήνος",
+      "eruption":"έκρηξη",
+      "onset":"έναρξη",
+      "Time series":"Χρονοσειρά",
+      "reset zoom":"επαναφορά",
+      "scroll to zoom · drag to pan · hover for a value":"κύλιση για ζουμ · σύρσιμο για μετακίνηση · δείκτης για τιμή",
+      "displacement":"μετατόπιση",
+      "acquisition {i} of {n}":"λήψη {i} από {n}"
+    },
+    chapters:{
+      "GREECE":{
+        name:"ΕΛΛΑΔΑ",
+        label:"Γεωχωρικό βιογραφικό",
+        h1:'Θεόδωρος <span class="em">Γάτσιος</span>',
+        role:"Μηχανικός GIS &amp; Τηλεπισκόπησης — Αθήνα",
+        role2:"Γεωφυσικός – Γεωλόγος" },
+
+      "PALAIO FALIRO":{
+        tag:"Έδρα", name:"ΠΑΛΑΙΟ ΦΑΛΗΡΟ", title:"Αθήνα, κάτω από την Ακρόπολη",
+        body:`Ένας από τα 3,6 εκατομμύρια. Ζω στη σκιά του Παρθενώνα και σε απόσταση
+              αναπνοής από τον Σαρωνικό — περίπου η σωστή ισορροπία ανάμεσα στη βαθιά
+              ιστορία και την ανοιχτή θάλασσα.`,
+        meta:`<b>37.953° N, 23.800° E</b> · εγγενές σύστημα αναφοράς EPSG:2100 (ΕΓΣΑ87)`,
+        pop:`Βάση στην αθηναϊκή ακτή — το κέντρο του κόσμου του ΕΓΣΑ87.` },
+
+      "BSc GEOLOGY":{
+        tag:"Εκπαίδευση · I", name:"ΠΤΥΧΙΟ ΓΕΩΛΟΓΙΑΣ", title:"Πτυχίο Γεωλογίας",
+        body:`Τέσσερα χρόνια στην Πάτρα, από την ορυκτολογία και τη στρωματογραφία έως
+              την τεκτονική γεωλογία, με τουλάχιστον 27 ημέρες ασκήσεων υπαίθρου.
+              Χαρτογράφηση επαφών με το χέρι στη Σύρο, αντιστροφή χρόνων άφιξης για ένα
+              μοντέλο ταχυτήτων στο Δέλβινο — η κλασική εκπαίδευση, και μια πρώτη γεύση
+              από αυτό που θα ερχόταν να την αντικαταστήσει.`,
+        pop:`Γήινες διεργασίες, τεκτονική γεωλογία και χαρτογράφηση υπαίθρου.`,
+        thesis:{
+          label:"Πτυχιακή εργασία",
+          title:"Παθητική σεισμική τομογραφία στην περιοχή του Δελβίνου με δεδομένα μικροσεισμικότητας",
+          body:`Γεωφυσική έρευνα με παθητική σεισμική τομογραφία στην περιοχή του Δελβίνου,
+                στη νοτιοανατολική Αλβανία. Η περιοχή μελέτης βρίσκεται κοντά στα σύνορα με
+                την Ελλάδα, σε ορεινό έδαφος με σύνθετη γεωλογική δομή. Τα δεδομένα ενός
+                τοπικού σεισμολογικού δικτύου υποβλήθηκαν σε επεξεργασία και αντιστροφή, και
+                τα μοντέλα ταχυτήτων που προέκυψαν ερμηνεύτηκαν.` },
+        projectsLabel:"Ασκήσεις υπαίθρου",
+        projects:{
+          0:{ name:"Βάρη, Σύρος — τρισδιάστατο γεωλογικό μοντέλο",
+              body:`Επταήμερη εργασία υπαίθρου στη νοτιοανατολική ακτή της Σύρου:
+                    χαρτογράφηση έκτασης 1,45 × 1,41 km της Κυκλαδικής Κυανοσχιστολιθικής
+                    Ενότητας σε κλίμακα 1:5.000, ως μέλος πενταμελούς ομάδας. Διακρίθηκαν έξι
+                    λιθολογίες — μάρμαρα, γλαυκοφανιτικοί και μαρμαρυγιακοί σχιστόλιθοι,
+                    τοφφιτικοί σχιστόλιθοι, χαλαζίτες και τεταρτογενή αλλουβιακά ριπίδια — που
+                    αποδόθηκαν σε δύο γεωλογικές τομές, μια τεκτονοστρωματογραφική στήλη και
+                    στερεογραφικά διαγράμματα Schmidt για φύλλωση, γράμμωση και ρηξιγενή
+                    επίπεδα.` } },
+        details:[
+          ["Κορμός","Γεωυλικά · Πυριγενής, Ιζηματογενής και Μεταμορφική Πετρολογία · Στρωματογραφία · Ιζηματολογία · Γεωχημεία · Ηφαιστειολογία · Γεωμορφολογία · Παλαιοντολογία · Κοιτασματολογία · Υδρογεωλογία · Τεχνική Γεωλογία"],
+          ["Προς τη δουλειά","Γεωφυσική · Σεισμολογία · Τεκτονική Γεωλογία · Γεωλογική Χαρτογράφηση · Τηλεπισκόπηση · Εφαρμογές Υπολογιστών στη Γεωλογία"],
+          ["Τι κράτησα","Να διαβάζω το ανάγλυφο πριν από τα pixel — η συνήθεια που ακόμη καθορίζει πώς προσεγγίζω την τηλεπισκόπηση."]
+        ] },
+
+      "GeoHellas":{
+        tag:"Πρακτική άσκηση", title:"Βοηθός εργαστηρίου στη GeoHellas",
+        body:`Μετρήσεις φυσικοχημικών ιδιοτήτων (pH, ηλεκτρική αγωγιμότητα,
+              υδατοπερατότητα) σε δείγματα αταπουλγίτη, με παρασκευή αραιώσεων και πυκνών
+              διαλυμάτων, και εξοικείωση με τη ροή εργασιών ανάλυσης XRD του εργαστηρίου.
+              Δοκιμές αποχρωματισμού φυτικών ελαίων με φασματοφωτομετρική μέτρηση χρώματος,
+              καθώς και δοκιμές απορροφητικότητας ορυκτών απορροφητικών υλικών.`,
+        pop:`Εργαστήριο βιομηχανικών ορυκτών — δοκιμές αταπουλγίτη, XRD, αποχρωματισμός.` },
+
+      "MSc GEOPHYSICS":{
+        tag:"Εκπαίδευση · II", name:"MSc ΓΕΩΦΥΣΙΚΗΣ", title:"Μεταπτυχιακό στη Γεωφυσική",
+        body:`Δύο χρόνια στον Τομέα Γεωφυσικής–Γεωθερμίας, όπου τα δυναμικά πεδία, οι
+              σεισμικές και οι ηλεκτρομαγνητικές μέθοδοι διδάσκονται ως μία ενιαία
+              εργαλειοθήκη και όχι ως τρία ξεχωριστά μαθήματα — και όπου ο δορυφόρος έγινε
+              για πρώτη φορά ακόμη ένα όργανο της αλυσίδας.`,
+        pop:`Γεωφυσικές μέθοδοι και ερμηνεία σήματος — η γέφυρα προς την τηλεπισκόπηση.`,
+        moreLabel:"Μαθήματα",
+        thesis:{
+          label:"Μεταπτυχιακή διατριβή",
+          title:"Συμβολομετρία SAR πολλαπλών χρόνων στη λεκάνη του Άργους",
+          body:`Χρονοσειρές εδαφικής παραμόρφωσης από στοίβες λήψεων Sentinel-1, για τον
+                χαρακτηρισμό των προτύπων καθίζησης στη λεκάνη.` },
+        projectsLabel:"Μαθήματα επιλογής",
+        projects:{
+          0:{ name:"Διαστημικές εφαρμογές στη Γεωφυσική",
+              body:`Συστήματα γεωσκόπησης και ανάλυση εικόνας σε όλο το φάσμα, ψηφιακά
+                    μοντέλα εδάφους από επίγεια και αεροδιαστημικά δεδομένα, και εδαφική
+                    παραμόρφωση μετρημένη με δορυφορική γεωδαισία και συμβολομετρία SAR — σε
+                    τεκτονικές και ηφαιστειακές ζώνες όσο και σε ανθρωπογενή καθίζηση, με
+                    σεισμολογικά και δορυφορικά δεδομένα συνδυασμένα σε μοντέλα εδαφικής
+                    κίνησης. Ό,τι ακολούθησε ξεκίνησε από εδώ.` },
+          1:{ name:"Αλγόριθμοι και προγραμματισμός στη Γεωφυσική και τη Σεισμολογία",
+              body:`Μετασχηματισμοί Fourier και κυματιδίων, φιλτράρισμα και μετασχηματισμός
+                    z, τανυστική ανάλυση τάσης και παραμόρφωσης, γραμμικά και μη γραμμικά
+                    ελάχιστα τετράγωνα, εύρωστη προσαρμογή και αντιστροφή, παρεμβολή και
+                    γεωστατιστική, πεπερασμένες διαφορές και πεπερασμένα στοιχεία για διάχυση
+                    και διάδοση κυμάτων — το καθένα γραμμένο σε κώδικα, όχι απλώς
+                    περιγραμμένο.` },
+          2:{ name:"Περιβαλλοντική και Τεχνική Γεωφυσική",
+              body:`Έρευνα υψηλής διακριτικής ικανότητας κοντά στην επιφάνεια, με τις μεθόδους
+                    μικρού βάθους: εντοπισμός ρωγμών και εγκοίλων, θαμμένων αντικειμένων,
+                    πλουμίων ρύπανσης, υφαλμύρινσης, νερού σε σώματα κατολισθήσεων και σε
+                    θεμελιώσεις φραγμάτων, και χαρτογράφηση της επαφής με το υπόβαθρο.` } },
+        details:[
+          ["Κορμός","Θεωρία Γεωφυσικών Πεδίων και Διασκόπηση · Συλλογή και Ανάλυση Γεωφυσικών Δεδομένων · Εφαρμοσμένη Γεωφυσική · Ειδικά Θέματα Σεισμολογίας · Γεωπληροφορική και GIS · Εργασίες Υπαίθρου και Χαρτογράφηση"],
+          ["Μέθοδοι","Βαρυτικές · Μαγνητικές · Σεισμική διάθλαση, ανάκλαση και τομογραφία · Ανάλυση επιφανειακών κυμάτων · Γεωηλεκτρικές μέθοδοι και ηλεκτρική τομογραφία · Επαγόμενη πόλωση · Μαγνητοτελλουρική · Ηλεκτρομαγνητικές μέθοδοι ελεγχόμενης πηγής · Γεωραντάρ · Αυθόρμητο δυναμικό · Γεωφυσικές διαγραφίες γεωτρήσεων"],
+          ["Τι κράτησα","Σχεδιασμός διασκόπησης, ευθεία μοντελοποίηση και αντιστροφή — μαζί με ένα μάθημα χαρτογραφίας για προβολές, μετασχηματισμούς συντεταγμένων, ψηφιακά μοντέλα εδάφους και καννάβους."]
+        ] },
+
+      "MT-InSAR":{
+        tag:"Έρευνα · 5 έτη", title:"Τηλεπισκόπηση &amp; Συμβολομετρία SAR πολλαπλών χρόνων",
+        body:`Πέντε χρόνια μέτρησης εδαφικής παραμόρφωσης κλίμακας χιλιοστού με δορυφορικό
+              ραντάρ — συμβολομετρία μόνιμων και κατανεμημένων σκεδαστών σε ηφαιστειακές,
+              τεκτονικές και επιρρεπείς σε καθίζηση περιοχές.`,
+        pop:`Εδαφική παραμόρφωση κλίμακας mm από δορυφορικό ραντάρ (PS/DS InSAR).`,
+        details:[
+          ["Τεχνικές","Interferometric Point Target Analysis (IPTA) · Persistent Scatterer Interferometry (PSI) · Small BAseline Subset (SBAS)"],
+          ["Λογισμικό","GAMMA · SNAP · StaMPS"],
+          ["Δορυφόροι","Sentinel-1 (ζώνη C) · TerraSAR-X (ζώνη X)"]
+        ],
+        projects:{
+          0:{ name:"Παραμόρφωση πριν από την έκρηξη στη Λα Πάλμα",
+              body:`Επεξεργασία SBAS των μηνών που προηγήθηκαν της έκρηξης του Cumbre Vieja —
+                    σχεδιασμός στοίβας, έλεγχος συνοχής και χρονοσειρές μετατόπισης.` } } },
+
+      "GETMAP":{
+        tag:"Σήμερα", title:"Μηχανικός GIS &amp; Τηλεπισκόπησης στη GET",
+        body:`Μηχανικός GIS και Τηλεπισκόπησης στη Geospatial Enabling Technologies. Το
+              αντικείμενό μου είναι η συντήρηση και η προσαρμογή των υποδομών χωρικών
+              δεδομένων των πελατών, που παρέχονται μέσω του GET SDI Portal και βασίζονται σε
+              PostGIS, GeoServer, GeoNetwork και pycsw. Παράλληλα αναπτύσσω εσωτερικό
+              λογισμικό αυτοματοποίησης σε Python, και πρόσφατα ξεκίνησα να εργάζομαι με τον
+              εξοπλισμό κινητής χαρτογράφησης της εταιρείας.`,
+        pop:`Συντήρηση και προσαρμογή υποδομών χωρικών δεδομένων πελατών.`,
+        moreLabel:"Έργα",
+        projects:{
+          0:{ name:"Υποδομές χωρικών δεδομένων πελατών", when:"Κύρια αρμοδιότητα",
+              body:`Συντήρηση και προσαρμογή των υποδομών χωρικών δεδομένων στις οποίες
+                    λειτουργούν οι πελάτες. Σε αυτούς περιλαμβάνονται δήμοι και Περιφέρειες,
+                    υπηρεσίες υπουργείων και ιδιωτικές εταιρείες.` },
+          1:{ name:"Κινητή χαρτογράφηση", when:"Πρόσφατα",
+              body:`Εξοικείωση με τον εξοπλισμό κινητής χαρτογράφησης της εταιρείας: Trimble
+                    MX7 για πανοραμική απεικόνιση 360° από όχημα, Gexcel Heron για φορητή
+                    σάρωση SLAM, Trimble Catalyst DA2 για προσδιορισμό θέσης GNSS μέσω
+                    λογισμικού και Vaisala RoadAI για την αποτύπωση της κατάστασης του
+                    οδοστρώματος και του οδικού εξοπλισμού — μαζί με την επεξεργασία που
+                    απαιτείται ώστε τα δεδομένα τους να ενταχθούν στην υποδομή.` },
+          2:{ name:"Χαρτογράφηση καμένων και πλημμυρισμένων εκτάσεων με τις αποστολές Copernicus Sentinel",
+              when:"Περιστασιακά",
+              body:`Οι καμένες εκτάσεις και η σοβαρότητα της καύσης οριοθετήθηκαν από εικόνες
+                    Sentinel-2 πριν και μετά την πυρκαγιά με φασματικούς δείκτες (dNBR), ενώ η
+                    έκταση των πλημμυρών χαρτογραφήθηκε από δεδομένα SAR του Sentinel-1 μέσω
+                    βαθμονόμησης, φιλτραρίσματος θορύβου speckle, διόρθωσης ανάγλυφου και
+                    κατωφλίωσης της οπισθοσκέδασης.` } },
+        details:[
+          ["Πλατφόρμα","GET SDI Portal"],
+          ["Τεχνολογίες","PostGIS · GeoServer · GeoNetwork · pycsw · QGIS · QFieldCloud · GDAL"],
+          ["Αυτοματοποίηση","Python · PyQt6"],
+          ["Πελάτες","Δήμοι · Περιφέρειες · Υπηρεσίες Υπουργείων · Ιδιωτικός τομέας"],
+          ["Κινητή χαρτογράφηση","Trimble MX7 · Gexcel Heron · Trimble Catalyst DA2 · Vaisala RoadAI"],
+          ["Επίσης","Υποστήριξη εσωτερικού δικτύου"]
+        ] },
+
+      "PAPERS":{
+        tag:"Δημοσιεύσεις", name:"ΔΗΜΟΣΙΕΥΣΕΙΣ", title:"Δημοσιεύσεις σε περιοδικά με κριτές",
+        body:`Πέντε χρόνια έρευνας στο Χαροκόπειο Πανεπιστήμιο και στο Εθνικό και
+              Καποδιστριακό Πανεπιστήμιο Αθηνών, με αντικείμενο την εδαφική παραμόρφωση κατά
+              μήκος του Ελληνικού Ηφαιστειακού Τόξου και την τεχνικογεωλογική πλευρά της
+              τηλεπισκόπησης. Πέντε άρθρα σε περιοδικά με κριτές και ένα κεφάλαιο βιβλίου·
+              πρώτος συγγραφέας στη μελέτη του ηφαιστείου των Μεθάνων και της σεισμικής
+              ακολουθίας της Θήβας. Το κεφάλαιο για τη Λα Πάλμα είναι η δημοσιευμένη μορφή
+              της εργασίας για το Cumbre Vieja που παρουσιάζεται παραπάνω.`,
+        pop:`Εδαφική παραμόρφωση κατά μήκος του Ελληνικού Ηφαιστειακού Τόξου.`,
+        moreLabel:"Δημοσιεύσεις",
+        projectsLabel:"Άρθρα &amp; κεφάλαια",
+        /* citations stay in English, exactly as published */
+        projects:{
+          0:{ name:"Ηφαίστειο Μεθάνων — MT-InSAR, GNSS και σεισμικότητα" },
+          1:{ name:"Σεισμός Mw 4.6 της Θήβας — γεωδαισία και σεισμολογία" },
+          2:{ name:"Σεισμική ακολουθία Θήβας 2020–2021" },
+          3:{ name:"Ακρόπολη Αθηνών — μοντελοποίηση αστάθειας του βράχου" },
+          4:{ name:"Αίγινα — εδαφική παραμόρφωση με SBAS" },
+          5:{ name:"Παρακολούθηση ηφαιστείων — Λα Πάλμα και Σαντορίνη", when:"2025 · κεφάλαιο βιβλίου",
+              body:`Castro-Melgar I., Gatsios T., Prudencio J., Ibáñez J.M.,
+                    Lekkas E., Parcharidis I. — Volcano Monitoring: Using SAR
+                    Interferometry for the Pre-Unrest of La Palma and the Post-Unrest
+                    of Santorini. CRC Press / Taylor &amp; Francis, κεφάλαιο 38. DInSAR
+                    και SBAS για τους πέντε μήνες πριν από την έκρηξη του Cumbre Vieja το
+                    2021, και η κατάσταση της Σαντορίνης μετά την αναταραχή.` } },
+        details:[
+          ["Φορείς","Χαροκόπειο Πανεπιστήμιο · Εθνικό και Καποδιστριακό Πανεπιστήμιο Αθηνών"],
+          ["Θεματολογία","Ηφαιστειακή παραμόρφωση · Τηλεπισκόπηση · Γεωδαισία · Γεωφυσική"],
+          ["Μέθοδοι","MT-InSAR (PS/SBAS) · GNSS · Σεισμολογικά δεδομένα"]
+        ] },
+
+      "HOBBIES":{
+        tag:"Πέρα από τη δουλειά", name:"ΧΟΜΠΙ",
+        title:"Αστρονομία, αστροφωτογραφία, θάλασσα &amp; αθλητισμός",
+        body:`Εκτός ωραρίου κυνηγώ σκοτεινούς ουρανούς και ίχνη αστεριών (δείτε τη γεννήτρια
+              <a href="https://github.com/theogatsios" target="_blank" rel="noopener">astrotrails</a>)
+              και καταδύομαι στο Αιγαίο. Η καρφίτσα στέκεται κοντά στον Χελμό — ψηλά,
+              σκοτεινά και καθαρά.`,
+        pop:`Σκοτεινοί ουρανοί, ίχνη αστεριών και καταδύσεις στο Αιγαίο.`,
+        projects:{
+          0:{ body:`Εργαλείο ανοιχτού κώδικα σε Python που στοιβάζει ακολουθίες λήψεων μακράς
+                    έκθεσης σε ίχνη αστεριών, με συμπλήρωση κενών και παραμετροποιήσιμη μίξη.` } },
+        details:[
+          ["Αστρονομία","Αστροφωτογραφία βαθέος ουρανού και ευρέος πεδίου · στοίβαξη και βαθμονόμηση εικόνων"],
+          ["Κατάδυση","Ερασιτεχνική αυτόνομη κατάδυση σε όλο το Αιγαίο"]
+        ] },
+
+      "CONTACT":{
+        tag:"Επικοινωνία", name:"ΕΠΙΚΟΙΝΩΝΙΑ", title:"Στοιχεία επικοινωνίας",
+        body:`Ανοιχτός σε συνεργασίες σε χωρικά δεδομένα, τηλεπισκόπηση και εργαλεία GIS
+              ανοιχτού κώδικα.` }
+    }
+  }
+};
+const LANGS=["en","el"];
+const DOC_TITLE_EN=document.title;
+
+function pickLang(){
+  try{
+    const q=new URLSearchParams(location.search).get("lang");
+    if(LANGS.includes(q)) return q;
+  }catch(e){}
+  try{
+    const m=localStorage.getItem("geo-cv-lang");
+    if(LANGS.includes(m)) return m;
+  }catch(e){}
+  const nav=(navigator.languages||[navigator.language||""]);
+  return nav.some(l=>/^el\b/i.test(l||"")) ? "el" : "en";
+}
+let LANG=pickLang();
+const LOCALE=()=> LANG==="en" ? "en-GB" : (I18N[LANG].locale||LANG);
+/* exact-string lookup; anything not in the dictionary passes through */
+function tr(str){
+  if(LANG==="en" || str==null) return str;
+  const d=I18N[LANG].ui;
+  return Object.prototype.hasOwnProperty.call(d,str) ? d[str] : str;
+}
+/* the story in a given language: English plus that language's overrides */
+function localise(story, lang){
+  if(lang==="en" || !I18N[lang]) return story;
+  const D=I18N[lang].chapters||{};
+  return story.map(s=>{
+    const o=D[s.name]; if(!o) return s;
+    const c=Object.assign({}, s);
+    ["label","h1","role","role2","tag","name","title","body","pop","meta",
+     "moreLabel","projectsLabel","details"].forEach(k=>{ if(o[k]!==undefined) c[k]=o[k]; });
+    if(o.thesis && s.thesis) c.thesis=Object.assign({}, s.thesis, o.thesis);
+    if(o.projects && s.projects)
+      c.projects=s.projects.map((p,n)=> o.projects[n] ? Object.assign({}, p, o.projects[n]) : p);
+    return c;
+  });
+}
+let STORY_L=localise(STORY, LANG);
+document.documentElement.lang=LANG;
+if(LANG!=="en") document.title=I18N[LANG].docTitle||document.title;
+
+function setLang(l){
+  if(!LANGS.includes(l) || l===LANG) return;
+  // remember where the reader is, so the rebuilt column lands in the same place
+  const cur=Math.max(current,0);
+  const old=narrative.querySelector(`[data-idx="${cur}"]`);
+  const off=old ? old.getBoundingClientRect().top : 0;
+
+  LANG=l; STORY_L=localise(STORY, LANG);
+  document.documentElement.lang=LANG;
+  document.title = LANG==="en" ? DOC_TITLE_EN : (I18N[LANG].docTitle||DOC_TITLE_EN);
+  try{ localStorage.setItem("geo-cv-lang", LANG); }catch(e){}
+  try{
+    const u=new URL(location.href);
+    LANG==="en" ? u.searchParams.delete("lang") : u.searchParams.set("lang", LANG);
+    history.replaceState(null, "", u);
+  }catch(e){}
+
+  clearData();                      // the data's legend and labels are in the old language
+  Object.values(popups).forEach(p=>{ if(p.isOpen()) p.remove(); });
+  document.querySelectorAll(".maplibregl-popup").forEach(p=>p.remove());
+  buildStory();
+  const now=narrative.querySelector(`[data-idx="${cur}"]`);
+  if(now) window.scrollTo(0, window.scrollY + now.getBoundingClientRect().top - off);
+  hudName.textContent=STORY_L[cur].name||"";
+  syncLangToggle();
+}
+function syncLangToggle(){
+  document.querySelectorAll("#lang [data-lang]").forEach(b=>
+    b.setAttribute("aria-pressed", String(b.dataset.lang===LANG)));
+}
+function initLangToggle(){
+  document.querySelectorAll("#lang [data-lang]").forEach(b=>
+    b.addEventListener("click",()=>setLang(b.dataset.lang)));
+  syncLangToggle();
+}
 
 const LL = c => [c[1], c[0]];   // [lat,lng] -> [lng,lat] for MapLibre
 
@@ -1094,17 +1515,15 @@ function noWebGL(err){
   d.style.cssText="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;"+
     "background:#070b10;color:#d8dee6;font:15px/1.6 system-ui,sans-serif;padding:24px;text-align:center";
   d.innerHTML=`<div style="max-width:460px">
-    <div style="font-size:18px;margin-bottom:10px;color:#fff">This map needs WebGL</div>
-    Your browser could not start a WebGL context, so the interactive map cannot be drawn.
-    Turn on <b>hardware / graphics acceleration</b> in the browser settings and restart it,
-    or open the page in another browser.</div>`;
+    <div style="font-size:18px;margin-bottom:10px;color:#fff">${tr("This map needs WebGL")}</div>
+    ${tr("WEBGL_HELP")}</div>`;
   document.body.appendChild(d);
 }
 let map;
 try{
   map = new maplibregl.Map({
     container:"map", style:basemapStyle,
-    center:LL(STORY[0].coords), zoom:STORY[0].zoom,
+    center:LL(STORY_L[0].coords), zoom:STORY_L[0].zoom,
     attributionControl:{compact:true},
     fadeDuration:0                  // snap tiles in instantly, no cross-fade lag
   });
@@ -1258,9 +1677,9 @@ function detectOnset(series, cfg){
 }
 let chartFrame=null;
 
-const fmtDay = ms => new Date(ms).toLocaleDateString("en-GB",
+const fmtDay = ms => new Date(ms).toLocaleDateString(LOCALE(),
                        {day:"2-digit", month:"short"});
-const fmtFull = ms => new Date(ms).toLocaleDateString("en-GB",
+const fmtFull = ms => new Date(ms).toLocaleDateString(LOCALE(),
                        {day:"2-digit", month:"short", year:"numeric"});
 
 function niceTicks(lo, hi, n){
@@ -1302,8 +1721,8 @@ function seriesChart(series, opts){
       +`<text class="tl" x="${o.w-pad.r}" y="${o.h-pad.b+14}" text-anchor="end">${fmtDay(dom[1])}</text>`;
   }
   const titles=o.titles
-    ? `<text class="at" transform="translate(13,${(pad.t+(o.h-pad.t-pad.b)/2).toFixed(1)}) rotate(-90)" text-anchor="middle">Displacement (${DISP.unit})</text>`
-      + `<text class="at" x="${(pad.l+(o.w-pad.l-pad.r)/2).toFixed(1)}" y="${o.h-3}" text-anchor="middle">Date</text>`
+    ? `<text class="at" transform="translate(13,${(pad.t+(o.h-pad.t-pad.b)/2).toFixed(1)}) rotate(-90)" text-anchor="middle">${tr("Displacement")} (${DISP.unit})</text>`
+      + `<text class="at" x="${(pad.l+(o.w-pad.l-pad.r)/2).toFixed(1)}" y="${o.h-3}" text-anchor="middle">${tr("Date")}</text>`
     : "";
   // detection threshold and the first sustained crossing
   let dg="";
@@ -1315,7 +1734,7 @@ function seriesChart(series, opts){
       if(dt.at){
         const xa=X(Date.parse(dt.at.d)), ya=Y(dt.at.v);
         dg+=`<circle class="ons" cx="${xa.toFixed(1)}" cy="${ya.toFixed(1)}" r="4.6"/>`;
-        if(o.dates) dg+=`<text class="onl" x="${(xa+7).toFixed(1)}" y="${(ya-6).toFixed(1)}">onset ${fmtDay(Date.parse(dt.at.d))}</text>`;
+        if(o.dates) dg+=`<text class="onl" x="${(xa+7).toFixed(1)}" y="${(ya-6).toFixed(1)}">${tr("onset")} ${fmtDay(Date.parse(dt.at.d))}</text>`;
       }
     }
   }
@@ -1334,7 +1753,7 @@ function seriesChart(series, opts){
     }
     evg+=`<line class="evl" x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${o.h-pad.b}"/>`
       + `<text class="evt" x="${x.toFixed(1)}" y="${pad.t-2}" text-anchor="${
-           x>o.w*0.7?"end":"middle"}">${e.label}</text>`;
+           x>o.w*0.7?"end":"middle"}">${tr(e.label)}</text>`;
   }
   // Pixel positions are written onto the element so hover can find the nearest
   // point and move the highlight without re-rendering the chart.
@@ -1372,19 +1791,19 @@ function openChartFrame(all, key, caption){
   const wrap=document.createElement("div");
   wrap.className="chart-frame";
   wrap.innerHTML=`<div class="chart-bar">
-      <span class="st">Time series</span>
+      <span class="st">${tr("Time series")}</span>
       <span class="cap"></span>
       <span class="sp">
         ${keys.length>1?`<span class="ob">${keys.map(x=>
           `<button type="button" data-o="${x}" aria-pressed="${x===k}">${
-            x==="asc"?"Ascending":x==="desc"?"Descending":x}</button>`
+            tr(x==="asc"?"Ascending":x==="desc"?"Descending":x)}</button>`
         ).join("")}</span>`:""}
-        <button type="button" data-reset>reset zoom</button>
-        <button type="button" data-close aria-label="Close">&times; close</button>
+        <button type="button" data-reset>${tr("reset zoom")}</button>
+        <button type="button" data-close aria-label="${tr("Close")}">&times; ${tr("close")}</button>
       </span>
     </div>
     <div class="chart-body"></div>
-    <p class="chart-hint">scroll to zoom \u00b7 drag to pan \u00b7 hover for a value</p>`;
+    <p class="chart-hint">${tr("scroll to zoom \u00b7 drag to pan \u00b7 hover for a value")}</p>`;
   const body=wrap.querySelector(".chart-body");
   const cap=wrap.querySelector(".cap");
   let dom=null, drag=null;
@@ -1466,8 +1885,8 @@ function openChartFrame(all, key, caption){
       ln.setAttribute("x1",n.px); ln.setAttribute("x2",n.px);
     }
     tip.innerHTML=`<b>${fmtFull(Date.parse(p.d))}</b>`
-      + `<span>displacement <em>${p.v>0?"+":""}${(p.v*DISP.k).toFixed(DISP.dp)} ${DISP.unit}</em></span>`
-      + `<span class="ix">acquisition ${n.i+1} of ${S.length}</span>`;
+      + `<span>${tr("displacement")} <em>${p.v>0?"+":""}${(p.v*DISP.k).toFixed(DISP.dp)} ${DISP.unit}</em></span>`
+      + `<span class="ix">${tr("acquisition {i} of {n}").replace("{i}",n.i+1).replace("{n}",S.length)}</span>`;
     tip.style.display="block";
     // keep it inside the frame
     const bw=body.clientWidth||760, x=n.px/n.W*bw;
@@ -1699,7 +2118,7 @@ async function addSpec(spec,i,key){
        `popupTitle` a template where {prop} is substituted, e.g. "M {mag}".
        Rows whose property is missing are skipped rather than shown blank. */
     if(spec.popup){
-      const rows=spec.popup, tpl=spec.popupTitle;
+      const rows=spec.popup, tpl=spec.popupTitle&&tr(spec.popupTitle);
       const fill=(t,p)=>String(t).replace(/\{(\w+)\}/g,(_,k)=>p[k]??"");
       [`${base}-fill`,`${base}-line`,`${base}-pt`].forEach(id=>{
         if(!map.getLayer(id)) return;
@@ -1723,7 +2142,7 @@ async function addSpec(spec,i,key){
             const all=CHART_DATA[spec.popupChart];
             const set=all[switchKey] || all[Object.keys(all)[0]];
             if(set && set.series){
-              const cap=spec.popupCaption||"";
+              const cap=tr(spec.popupCaption||"");
               // record the orbit on the element: the enlarged view then opens on
               // the series that was actually clicked, rather than guessing
               const okey=Object.keys(all).find(x=>all[x]===set) || "";
@@ -1731,7 +2150,7 @@ async function addSpec(spec,i,key){
                                            detect:CHART_DETECT})
                     .replace("<svg ", `<svg data-src="${spec.popupChart}" data-cap="${cap}" `
                                       + `data-orbit="${okey}" `)
-                  + `<p class="pcap">click the plot to open it larger${cap?" \u00b7 "+cap:""}</p>`;
+                  + `<p class="pcap">${tr("click the plot to open it larger")}${cap?" \u00b7 "+cap:""}</p>`;
             }
           }
           // popupImgWhen:["prop","value"] limits the image to matching features,
@@ -1742,17 +2161,17 @@ async function addSpec(spec,i,key){
             const pi=spec.popupImg;
             const file=typeof pi==="string" ? pi : pi[switchKey];
             if(file) head=`<img class="pimg" src="${(spec.imgBase||"")+file}" alt="">`
-              + (spec.popupCaption?`<p class="pcap">${spec.popupCaption}</p>`:"");
+              + (spec.popupCaption?`<p class="pcap">${tr(spec.popupCaption)}</p>`:"");
           }
           const body=rows.map(r=>{
             const v=p[r[0]];
             return (v===undefined||v===null||v==="")
-              ? "" : `<dt>${r[1]}</dt><dd>${v}${r[2]||""}</dd>`;
+              ? "" : `<dt>${tr(r[1])}</dt><dd>${v}${tr(r[2]||"")}</dd>`;
           }).join("");
           const at=f.geometry&&f.geometry.type==="Point" ? f.geometry.coordinates : e.lngLat;
           new maplibregl.Popup({offset:11,closeButton:true,maxWidth:spec.popupWidth||"250px"})
             .setLngLat(at)
-            .setHTML(`<div class="pc">${tpl?`<h4 class="fp">${fill(tpl,p)}</h4>`:""}`
+            .setHTML(`<div class="pc">${tpl?`<h4 class="fp">${tr(fill(tpl,p))}</h4>`:""}`
                      +head2+head+`<dl class="prs">${body}</dl></div>`)
             .addTo(map);
         };
@@ -1880,12 +2299,12 @@ async function addSpec(spec,i,key){
     const legendFor=()=>{
       const f=man.fields[field], r=f.range;
       const pct = field!=="vpvs";
-      return {title:`Delvina \u2014 ${f.label}`,
+      return {title:`${tr("Delvina")} \u2014 ${f.label}`,
         ramp:["#313695","#4589b4","#abd9e9","#f5f5f0","#fddba0","#f46d43","#a50026"],
         min:pct?`\u2212${r}%`:(1.73-r).toFixed(2),
         max:pct?`+${r}%`:(1.73+r).toFixed(2),
         note:`${man.depths[zi]<0?"":""}z = ${man.depths[zi]} km \u00b7 ${
-          pct?"perturbation from the 1-D model":"absolute ratio"}`};
+          tr(pct?"perturbation from the 1-D model":"absolute ratio")}`};
     };
 
     const box=document.createElement("div");
@@ -1895,13 +2314,13 @@ async function addSpec(spec,i,key){
       ).join("")}</div>
       <div class="depth">
         <input type="range" min="0" max="${man.depths.length-1}" step="1" value="${zi}"
-               aria-label="Depth slice">
+               aria-label="${tr("Depth slice")}">
         <span class="zlab">z = ${man.depths[zi]} km</span>
       </div>
-      <p class="hint">drag for depth \u00b7 slices fade where rays did not sample</p>`;
+      <p class="hint">${tr("drag for depth \u00b7 slices fade where rays did not sample")}</p>`;
     const rng=box.querySelector("input"), lab=box.querySelector(".zlab");
     const hint=box.querySelector(".hint");
-    const HINT="drag for depth \u00b7 slices fade where rays did not sample";
+    const HINT=tr("drag for depth \u00b7 slices fade where rays did not sample");
     const refresh=()=>{
       const url=sliceUrl();
       lab.textContent=`z = ${man.depths[zi]} km`;
@@ -1974,9 +2393,9 @@ async function addSpec(spec,i,key){
     const box=document.createElement("div");
     box.className="tomo plain";
     box.innerHTML=`<div class="fields">${opts.map(o=>
-        `<button type="button" data-k="${o.key}" aria-pressed="${o.key===switchKey}">${o.label}</button>`
+        `<button type="button" data-k="${o.key}" aria-pressed="${o.key===switchKey}">${tr(o.label)}</button>`
       ).join("")}</div>`
-      + (spec.hint?`<p class="hint">${spec.hint}</p>`:"");
+      + (spec.hint?`<p class="hint">${tr(spec.hint)}</p>`:"");
     box.querySelectorAll("[data-k]").forEach(btn=>btn.addEventListener("click",()=>{
       k=opts.findIndex(o=>o.key===btn.dataset.k);
       switchKey=opts[k].key;
@@ -2017,7 +2436,7 @@ function loadData(p,key,btn,host){
   host.classList.add("on");
   const st=host.querySelector(".pstatus");
   st.classList.remove("err");
-  st.innerHTML=`<span class="dot"></span>loading`;
+  st.innerHTML=`<span class="dot"></span>${tr("loading")}`;
 
   const specs=p.layers || (p.layer?[p.layer]:[]);
   whenReady(async ()=>{
@@ -2028,7 +2447,7 @@ function loadData(p,key,btn,host){
         if(bb&&!auto) auto=bb;
       }
       if(live.key!==key) return;                  // scrolled away mid-load
-      st.textContent = p.status || "on the map";
+      st.textContent = tr(p.status || "on the map");
       setLegend(mergeLegends(tomoLegend && tomoLegend(), p.legend));
       if(p.scene) showSceneLaunch(p.scene);
       if(p.probe){ probeSpec=p.probe; hudProbe.hidden=false; hudProbe.textContent=`${p.probe.label||"value"} —`; }
@@ -2057,7 +2476,7 @@ function loadData(p,key,btn,host){
       }
     }catch(err){
       if(live.key!==key) return;
-      st.textContent=`could not load — ${err.message}`;
+      st.textContent=`${tr("could not load")} — ${err.message}`;
       st.classList.add("err");
       console.error("[geo-cv]",err);
     }
@@ -2084,7 +2503,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeChartFrame()
 function showSceneLaunch(sc){
   const b=document.createElement("button");
   b.type="button"; b.className="scene-launch";
-  b.innerHTML=`<span class="cube">◱</span><span>${sc.label||"Open the 3D model"}</span>`;
+  b.innerHTML=`<span class="cube">◱</span><span>${tr(sc.label||"Open the 3D model")}</span>`;
   b.addEventListener("click",()=>openScene(sc));
   mapWrap.appendChild(b);
   sceneBtn=b;
@@ -2095,13 +2514,13 @@ function openScene(sc){
   const wrap=document.createElement("div");
   wrap.className="scene-frame";
   wrap.innerHTML=`<div class="scene-bar">
-      <span class="st">3D scene</span><span>${sc.title||""}</span>
+      <span class="st">${tr("3D scene")}</span><span>${tr(sc.title||"")}</span>
       <span class="sp">
-        <a href="${sc.url}" target="_blank" rel="noopener">new tab &#8599;</a>
-        <button type="button" data-close aria-label="Close the 3D scene">&times; close</button>
+        <a href="${sc.url}" target="_blank" rel="noopener">${tr("new tab")} &#8599;</a>
+        <button type="button" data-close aria-label="${tr("Close")}">&times; ${tr("close")}</button>
       </span>
     </div>
-    <iframe src="${sc.url}" title="${sc.title||"3D scene"}"
+    <iframe src="${sc.url}" title="${tr(sc.title||"3D scene")}"
       allow="fullscreen" loading="lazy"></iframe>`;
   wrap.querySelector("[data-close]").addEventListener("click",closeScene);
   mapWrap.appendChild(wrap);
@@ -2116,7 +2535,7 @@ function openScene(sc){
 function setLegend(cfg){
   if(!cfg){ legendBox.hidden=true; legendBox.innerHTML=""; return; }
   const bar = c => `<div class="bar" style="background:linear-gradient(90deg,${c.ramp.join(",")})"></div>
-      <div class="ends"><span>${c.min??""}</span><span>${c.max??""}</span></div>`;
+      <div class="ends"><span>${tr(c.min??"")}</span><span>${tr(c.max??"")}</span></div>`;
   /* A third element of "pat-<kind>" paints the swatch with the very same tile
      the map uses, so legend and map cannot drift apart. */
   const patStyle = (colour, shape) => {
@@ -2129,18 +2548,18 @@ function setLegend(cfg){
   const swatches = list => (list||[]).map(it =>
     `<div class="sw"><i class="s-${
         /^pat-/.test(it[2]||"") ? "pat" : (it[2]||"box")
-      }" style="${patStyle(it[0], it[2])}"></i><span>${it[1]}</span></div>`).join("");
-  let h=cfg.title?`<h5>${cfg.title}</h5>`:"";
+      }" style="${patStyle(it[0], it[2])}"></i><span>${tr(it[1])}</span></div>`).join("");
+  let h=cfg.title?`<h5>${tr(cfg.title)}</h5>`:"";
   if(cfg.ramp) h+=bar(cfg);
   // groupLabel gives top-level items a heading, so a legend reads the same
   // whether or not a tomography layer merged something above it
   if(cfg.items) h += cfg.groupLabel
-    ? `<div class="lgroup"><p class="glab">${cfg.groupLabel}</p>${swatches(cfg.items)}</div>`
+    ? `<div class="lgroup"><p class="glab">${tr(cfg.groupLabel)}</p>${swatches(cfg.items)}</div>`
     : swatches(cfg.items);
   if(cfg.groups) h+=cfg.groups.map(g =>
-    `<div class="lgroup">${g.label?`<p class="glab">${g.label}</p>`:""}`
+    `<div class="lgroup">${g.label?`<p class="glab">${tr(g.label)}</p>`:""}`
     + `${g.ramp?bar(g):""}${swatches(g.items)}</div>`).join("");
-  if(cfg.note) h+=`<div class="lnote">${cfg.note}</div>`;
+  if(cfg.note) h+=`<div class="lnote">${tr(cfg.note)}</div>`;
   legendBox.innerHTML=h; legendBox.hidden=false;
 }
 
@@ -2265,34 +2684,34 @@ function detailHTML(s,i){
     const t=s.thesis, hasData=!!(t.layer||t.layers||t.scene);
     const head = hasData
       ? `<button class="play" type="button" aria-pressed="false" data-t="1"
-           title="Show this data on the map">${GLYPH}<span class="ptxt">${t.title}</span></button>`
+           title="${tr("Show this data on the map")}">${GLYPH}<span class="ptxt">${t.title}</span></button>`
       : t.link
         ? `<a href="${t.link}" target="_blank" rel="noopener">${t.title}</a>`
         : t.title;
     out+=`<div class="dblock">
-      <p class="dlabel">Thesis</p>
+      <p class="dlabel">${t.label||tr("Thesis")}</p>
       <p class="dtitle">${head}</p>
       ${t.body?`<p class="dbody">${t.body}</p>`:""}
-      ${hasData&&t.link?`<p class="plink"><a href="${t.link}" target="_blank" rel="noopener">read it ↗</a></p>`:""}
+      ${hasData&&t.link?`<p class="plink"><a href="${t.link}" target="_blank" rel="noopener">${tr("read it")} ↗</a></p>`:""}
       ${hasData?`<p class="pstatus" role="status" aria-live="polite"></p>`:""}
     </div>`;
   }
   if(s.projects){
     out+=`<div class="dblock">
-      <p class="dlabel">${s.projectsLabel||"Selected work"}</p>
+      <p class="dlabel">${s.projectsLabel||tr("Selected work")}</p>
       <ul class="plist">${s.projects.map((p,n)=>{
         const hasData=!!(p.layer||p.layers||p.scene);
         const when=p.when?`<span class="pwhen">${p.when}</span>`:"";
         const head = hasData
           ? `<button class="play" type="button" aria-pressed="false" data-p="${n}"
-               title="Show this data on the map">${GLYPH}<span class="ptxt">${p.name}</span>${when}</button>`
+               title="${tr("Show this data on the map")}">${GLYPH}<span class="ptxt">${p.name}</span>${when}</button>`
           : p.link
             ? `<a href="${p.link}" target="_blank" rel="noopener">${p.name}</a>${when}`
             : `${p.name}${when}`;
         return `<li class="${hasData?"live":""}">
           <p class="pname">${head}</p>
           ${p.body?`<p class="pbody">${p.body}</p>`:""}
-          ${hasData&&p.link?`<p class="plink"><a href="${p.link}" target="_blank" rel="noopener">source ↗</a></p>`:""}
+          ${hasData&&p.link?`<p class="plink"><a href="${p.link}" target="_blank" rel="noopener">${tr("source")} ↗</a></p>`:""}
           ${hasData?`<p class="pstatus" role="status" aria-live="polite"></p>`:""}
         </li>`;
       }).join("")}</ul>
@@ -2319,14 +2738,20 @@ document.addEventListener("error", e=>{
   (im.closest(".logolink") || im).remove();
 }, true);
 
-STORY.forEach((s,i)=>{
+/* Builds the text column from STORY_L (the story in the current language).
+   Re-run by setLang(): sections are rebuilt, markers are kept and only their
+   popup text is replaced, so the map does not move. */
+function buildStory(){
+io.disconnect();
+narrative.innerHTML="";
+STORY_L.forEach((s,i)=>{
   if(s.type==="intro"){
     const el=document.createElement("section");
     el.className="intro"; el.dataset.idx=i;
     el.innerHTML=`<p class="kicker">${s.label}</p><h1>${s.h1}</h1>
       <p class="role">${s.role}</p>
       ${s.role2?`<p class="role role2">${s.role2}</p>`:""}
-      <p class="scrollcue">Scroll to explore</p>`;
+      <p class="scrollcue">${tr("Scroll to explore")}</p>`;
     narrative.appendChild(el); return;
   }
   const el=document.createElement("section");
@@ -2345,7 +2770,7 @@ STORY.forEach((s,i)=>{
   if(s.note)    html+=`<span class="edit">${s.note}</span>`;
 
   const extra=detailHTML(s,i);
-  const openLabel=s.moreLabel||"Read more";
+  const openLabel=s.moreLabel||tr("Read more");
   if(extra){
     // per-chapter `open` wins; otherwise fall back to the PANELS_OPEN setting
     const startOpen = !!(s.open!==undefined ? s.open
@@ -2354,7 +2779,7 @@ STORY.forEach((s,i)=>{
         : PANELS_OPEN);
     html+=`<div class="more">
       <button class="more-btn" type="button" aria-expanded="${startOpen}" aria-controls="more-${i}">
-        <span class="chev">▶</span><span class="lbl">${startOpen?"Close":openLabel}</span>
+        <span class="chev">▶</span><span class="lbl">${startOpen?tr("Close"):openLabel}</span>
       </button>
       <div class="more-panel${startOpen?" open":""}" id="more-${i}">
         <div class="more-inner">${extra}</div></div>
@@ -2373,7 +2798,7 @@ STORY.forEach((s,i)=>{
       const open=btn.getAttribute("aria-expanded")==="true";
       btn.setAttribute("aria-expanded",String(!open));
       panel.classList.toggle("open",!open);
-      lbl.textContent=open?openLabel:"Close";
+      lbl.textContent=open?openLabel:tr("Close");
       // collapsing the panel takes its data off the map too
       if(open && live.btn && el.contains(live.btn)) clearData();
     });
@@ -2390,6 +2815,7 @@ STORY.forEach((s,i)=>{
   const tb=el.querySelector(".play[data-t]");
   if(tb) tb.addEventListener("click",()=>loadData(s.thesis,`${i}-t`,tb,tb.closest(".dblock")));
 
+  if(s.marker && pins[i]){ popups[i].setHTML(popupHTML(s)); return; }
   if(s.marker){
     const hit=document.createElement("div");
     hit.className="pin-hit";
@@ -2400,6 +2826,12 @@ STORY.forEach((s,i)=>{
     pins[i]=hit; popups[i]=popup;
   }
 });
+document.querySelectorAll("#narrative [data-idx]").forEach(sec=>{
+  // anything at or above the reader's position is already revealed
+  if(+sec.dataset.idx<=Math.max(current,0)) sec.classList.add("seen","go");
+  io.observe(sec);
+});
+}
 
 /*const foot=document.createElement("footer");
 foot.innerHTML="Built with MapLibre GL JS + open data · self-hostable static file · replaces the deprecated ArcGIS MapJournal";
@@ -2453,7 +2885,7 @@ function mountCover(c){
 function activate(idx){
   if(idx===current) return;
   current=idx;
-  const s=STORY[idx];
+  const s=STORY_L[idx];
   clearData();                     // leaving a chapter takes its data off the map
   mountCover(s.cover);
   Object.values(popups).forEach(p=>{ if(p.isOpen()) p.remove(); });
@@ -2472,7 +2904,8 @@ const io=new IntersectionObserver((entries)=>{
     }
   });
 },{rootMargin:"-45% 0px -45% 0px", threshold:0});
-document.querySelectorAll("[data-idx]").forEach(s=>io.observe(s));
+buildStory();
+initLangToggle();
 
 addEventListener("scroll",()=>{
   const h=document.documentElement;
@@ -2480,7 +2913,7 @@ addEventListener("scroll",()=>{
 },{passive:true});
 addEventListener("resize",()=>map.resize());
 
-document.querySelector(".intro").classList.add("go","seen");
+document.querySelector(".intro") && document.querySelector(".intro").classList.add("go","seen");
 setPins(0);   // paint the initial pin state before the observer fires
 
 /* =========================================================================
