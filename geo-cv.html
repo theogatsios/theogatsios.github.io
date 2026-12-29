@@ -423,8 +423,8 @@
     border:1px dashed #2a384a;border-radius:4px;padding:2px 7px;margin-top:14px}
   .contact{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:13px}
   .contact span{color:var(--text-dim)}
-  /*footer{padding:50px 0 70px;border-top:1px solid var(--line);font-family:"IBM Plex Mono",monospace;
-    font-size:11px;color:#42526a;letter-spacing:.04em}*/
+  footer{padding:50px 0 70px;border-top:1px solid var(--line);font-family:"IBM Plex Mono",monospace;
+    font-size:11px;color:#42526a;letter-spacing:.04em}
 
   .chapter,.intro>*{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .chapter.seen,.intro.go>*{opacity:1;transform:none}
@@ -1086,12 +1086,29 @@ function flightOpts(s){
    ------------------------------------------------------------------------ */
 const basemapStyle = "https://tiles.openfreemap.org/styles/positron";
 
-const map = new maplibregl.Map({
-  container:"map", style:basemapStyle,
-  center:LL(STORY[0].coords), zoom:STORY[0].zoom,
-  attributionControl:{compact:true},
-  fadeDuration:0                    // snap tiles in instantly, no cross-fade lag
-});
+/* No WebGL (hardware acceleration off, GPU blocklisted, GPU process crashed)
+   means MapLibre cannot start, and without this the page stays black. Say so. */
+function noWebGL(err){
+  console.error("[geo-cv] WebGL unavailable:", err);
+  const d=document.createElement("div");
+  d.style.cssText="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;"+
+    "background:#070b10;color:#d8dee6;font:15px/1.6 system-ui,sans-serif;padding:24px;text-align:center";
+  d.innerHTML=`<div style="max-width:460px">
+    <div style="font-size:18px;margin-bottom:10px;color:#fff">This map needs WebGL</div>
+    Your browser could not start a WebGL context, so the interactive map cannot be drawn.
+    Turn on <b>hardware / graphics acceleration</b> in the browser settings and restart it,
+    or open the page in another browser.</div>`;
+  document.body.appendChild(d);
+}
+let map;
+try{
+  map = new maplibregl.Map({
+    container:"map", style:basemapStyle,
+    center:LL(STORY[0].coords), zoom:STORY[0].zoom,
+    attributionControl:{compact:true},
+    fadeDuration:0                  // snap tiles in instantly, no cross-fade lag
+  });
+}catch(e){ noWebGL(e); throw e; }
 map.addControl(new maplibregl.NavigationControl({showCompass:false}), "bottom-right");
 map.scrollZoom.enable();           // cursor over map → wheel zooms (and won't scroll the page)
 /* Rotation stays enabled so terrain can be orbited. The 2D chapters still
@@ -2386,7 +2403,7 @@ STORY.forEach((s,i)=>{
 
 /*const foot=document.createElement("footer");
 foot.innerHTML="Built with MapLibre GL JS + open data · self-hostable static file · replaces the deprecated ArcGIS MapJournal";
-narrative.appendChild(foot);*/
+narrative.appendChild(foot); */
 
 /* ---------- scroll → camera ---------- */
 const hudName=document.getElementById("hud-name");
