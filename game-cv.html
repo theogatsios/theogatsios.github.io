@@ -61,7 +61,7 @@ kbd{font:700 14px/1 var(--px);background:#fff;color:var(--ink);padding:3px 7px;b
 .sum dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 32px;margin:18px 0}
 .sum dt{font:700 19px/1.2 var(--px)}.sum dd{margin:3px 0 0;line-height:1.4}
 .sum dt.f::after{content:"found";font-size:14px;background:#14191c;color:#fff;padding:1px 7px;margin-left:8px;border-radius:3px}
-#sf{margin-top:14px}#sf label{font:700 18px/1.2 var(--px);display:block;margin-bottom:6px}#sf div{display:flex;flex-wrap:wrap;gap:8px}#sf input{font:16px/1 inherit;font-family:inherit;min-height:44px;width:min(100%,220px);padding:0 12px;border:2px solid #14191c;border-radius:4px;background:#fff;color:#14191c}#sf p{margin-top:6px!important}
+#sf{margin-top:14px}#sf label{font:700 18px/1.2 var(--px);display:block;margin-bottom:6px}#sf div{display:flex;flex-wrap:wrap;gap:8px}#sf input{font:16px/1 inherit;font-family:inherit;min-height:44px;width:min(100%,220px);padding:0 12px;border:2px solid #14191c;border-radius:4px;background:#fff;color:#14191c}#sf p{margin-top:6px!important}#sf p:empty{display:none}
 .sum .big{font:700 24px/1.3 var(--px)}
 .sum table{width:100%;max-width:640px;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}.sum th{text-align:left;font:700 16px/1.2 var(--px);padding:6px 8px;border-bottom:3px solid currentColor}.sum td{padding:8px;border-bottom:1px solid #ffffff33;overflow-wrap:anywhere}.sum :is(th,td):nth-child(n+3){text-align:right}.sum tr.me{background:#ffe04a;color:#14191c;font-weight:700}
 .sum .res{border-top:3px solid currentColor;padding-top:12px}.sum .row{justify-content:flex-start;margin-top:16px}
@@ -453,7 +453,7 @@ function finish(){mode='clear';const c=CV[lv],p=PAPERS[lv],op=S.E.filter(e=>e.k=
  While it is empty, or the server can't be reached, scores are listed on this device only. */
 const SCORE_API='https://scores.theogat.com';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),total=()=>save.sc.reduce((a,b)=>a+(b||0),0);
-const form=()=>`<form id="sf"><label for="nm">Your name on the scoreboard</label><div><input id="nm" name="nickname" maxlength="16" autocomplete="nickname" required value="${esc(save.name||'')}"><button>Add my score</button></div><p id="sm" role="status">${SCORE_API?'Everyone who plays can see this name. A nickname is fine.':''}</p></form>`;
+const form=()=>`<form id="sf"><label for="nm">Your name on the scoreboard</label><div><input id="nm" name="nickname" maxlength="16" autocomplete="nickname" required value="${esc(save.name||'')}"><button>Add my score</button></div><p id="sm" role="status"></p></form>`;
 const mine=()=>({name:save.name,score:total(),stages:save.sc.filter(Boolean).length,papers:Object.keys(save.p).length});
 async function api(body){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(SCORE_API+'/scores',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal}:{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
 async function submit(){const n=$('nm').value.trim().slice(0,16);if(!n)return;save.name=n;
