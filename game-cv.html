@@ -28,9 +28,11 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #a88a00}
 .hud span{white-space:nowrap;font-variant-numeric:tabular-nums}
 #bar{display:inline-block;width:64px;height:10px;background:#3b464b;vertical-align:0;margin-left:6px}#bar i{display:block;height:100%;width:100%;background:#00c9a7}
 /* full page width; as tall as fits with the status bar, notebook and controls in view */
-.scr{position:relative;height:max(300px,min(56.25vw,100vh - 206px));overflow:hidden;background:#000}
+.scr{position:relative;height:max(300px,min(56.25vw,100vh - var(--rest,206px)));overflow:hidden;background:#000}
 canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
 #ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:12px;background:#0b1518ab;overflow:auto}
+/* start screen: text in the middle, start button at the bottom */
+.ttl #ov{display:flex;flex-direction:column;align-items:center;padding-bottom:clamp(16px,4vh,36px)}.ttl #ov h2,.ttl #ov [data-main]{margin-top:auto}
 #ov[hidden]{display:none}
 #ov h2{font-size:clamp(28px,5vw,46px);color:var(--yel);text-shadow:0 3px 0 #000}
 #ov p{margin:0;max-width:52ch;line-height:1.4;text-shadow:0 1px 0 #000}
@@ -40,15 +42,17 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-acti
 #note{min-height:86px;margin:0;background:#fff8d2;color:var(--ink);padding:10px 16px;line-height:1.38}
 #note b{font:700 18px/1.2 var(--px);display:block}
 .ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 16px 14px}
-.ctl p{margin:0;flex:1 1 300px;line-height:1.7}
+.ctl p{margin:0;line-height:1.7}
+.pick{align-items:center}.pick>span{font:700 17px/1 var(--px);margin-right:2px}.pick .n[aria-current]{background:#00c9a7;box-shadow:0 4px 0 #007a66}
 kbd{font:700 14px/1 var(--px);background:#fff;color:var(--ink);padding:3px 7px;border-radius:3px}
-.ctl button{font-size:16px;padding:0 14px}
+.ctl button{font-size:16px;padding:0 14px}.ctl .n{padding:0}
 #pad{display:none;justify-content:space-between;gap:8px;padding:14px 16px 0}
 #dp{touch-action:none}#pad button{width:68px;height:68px;padding:0;border-radius:50%;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #pad div{display:flex;gap:10px}#pad .r{background:#00c9a7;box-shadow:0 4px 0 #007a66}
 @media(pointer:coarse){#pad{display:flex}.keys,#bF{display:none}}
 .bez:fullscreen{display:flex;flex-direction:column}.bez:fullscreen .scr{flex:1;height:auto;min-height:0}
-@media(max-width:600px){.scr{height:auto;aspect-ratio:10/9}.hud{font-size:15px;gap:2px 12px}.hud b{flex-basis:100%}#note{min-height:128px}#pad button{width:62px;height:62px}}
+.ttl #pad{display:none!important}
+@media(max-width:600px){.ctl{justify-content:center}.pick>span{flex:0 0 100%;text-align:center;margin:0}.ctl .n{min-width:44px}.pick{gap:8px}.ttl #note{min-height:86px}.scr{height:auto;aspect-ratio:10/9}.hud{font-size:15px;gap:2px 12px}.hud b{flex-basis:100%}#note{min-height:128px}#pad button{width:62px;height:62px}}
 /* stage summary */
 .sum .scr{aspect-ratio:auto;height:auto}.sum canvas{position:absolute;inset:0}.sum #note{display:none}
 .sum #ov{position:relative;inset:auto;display:block;justify-items:stretch;align-content:normal;text-align:left;padding:clamp(16px,3vw,30px);background:var(--c);color:var(--i);min-height:max(300px,min(56.25vw,100vh - 120px))}
@@ -96,6 +100,7 @@ kbd{font:700 14px/1 var(--px);background:#fff;color:var(--ink);padding:3px 7px;b
   </div>
   <div id="pad"><div id="dp"><button id="pL" aria-label="Move left">Left</button><button id="pR" aria-label="Move right">Right</button></div><div><button id="pX" class="r">Radar</button><button id="pJ">Jump</button></div></div>
   <div class="ctl"><p class="keys"><kbd>←</kbd> <kbd>→</kbd> move &nbsp; <kbd>Space</kbd> jump, hold for higher &nbsp; <kbd>X</kbd> radar &nbsp; <kbd>P</kbd> pause</p>
+  <div class="row pick" id="pk"></div>
   <div class="row"><button id="bP">Pause</button><button id="bM">Sound on</button><button id="bF">Full screen</button></div></div>
  </div>
 </section>
@@ -427,12 +432,13 @@ function draw(){
 /* ---------- Page and flow ---------- */
 const keys={};let pad={};
 const inp=()=>({l:keys.ArrowLeft||keys.KeyA||pad.l,r:keys.ArrowRight||keys.KeyD||pad.r,j:keys.Space||keys.ArrowUp||keys.KeyW||pad.j,x:keys.KeyX||keys.KeyE||keys.ShiftLeft||pad.x});
-const ui=()=>{document.body.classList.toggle('on',mode!='title');document.body.classList.toggle('ovr',mode!='play');document.body.classList.toggle('sum',mode=='clear'||mode=='board');size()};
-function size(){const b=$('scr').getBoundingClientRect();VW=Math.max(240,Math.min(760,Math.round(VH*b.width/b.height)))||384;cv.width=VW*K;cv.height=VH*K;if(S)draw()}
+const ui=()=>{document.body.classList.toggle('on',mode!='title');document.body.classList.toggle('ttl',mode=='title');document.querySelectorAll('#pk .n').forEach((b,i)=>mode!='title'&&i==lv?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));document.body.classList.toggle('ovr',mode!='play');document.body.classList.toggle('sum',mode=='clear'||mode=='board');size()};
+function size(){const u=document.querySelector('.hud').offsetHeight+86+document.querySelector('.ctl').offsetHeight;if(!document.body.classList.contains('sum'))document.documentElement.style.setProperty('--rest',u+'px'); // what must stay in view beside the game screen
+ const b=$('scr').getBoundingClientRect();VW=Math.max(240,Math.min(760,Math.round(VH*b.width/b.height)))||384;cv.width=VW*K;cv.height=VH*K;if(S)draw()}
 function load(i){lv=i;S=build(i);art=scenery(i,S.w,S.m);cam=0;parts=[];beat=0}
-const picks=()=>'<div class="row">'+CV.map((c,i)=>`<button class="n" data-go="${i}" aria-label="Stage ${i+1}, ${c.s}">${i+1}</button>`).join('')+'</div>';
+$('pk').innerHTML='<span>Stage</span>'+CV.map((c,i)=>`<button class="n" data-go="${i}" title="${c.s}" aria-label="Stage ${i+1}, ${c.s}">${i+1}</button>`).join('')+'<button data-board>Scoreboard</button>';
 function show(h){$('ov').innerHTML=h;$('ov').hidden=false;const b=$('ov').querySelector('[data-main]');if(b&&mode=='pause')b.focus({preventScroll:true});ui()}
-function title(){mode='title';load(3);cam=130;S.h.x=-99;S.E=[];show(`<h2>Line of Sight</h2><p>Open the crates, find the six papers and reach the survey pillar. The faster you finish, the more your points are worth.</p><button data-main data-go="0">Start the expedition</button>${picks()}<button data-board>Scoreboard</button>`);say('Field notebook','Each crate you open writes a line of the CV here.')}
+function title(){mode='title';load(3);cam=130;S.h.x=-99;S.E=[];show(`<h2>Line of Sight</h2><p>Open the crates, find the six papers and reach the survey pillar. The faster you finish, the more your points are worth.</p><button data-main data-go="0">Start the expedition</button>`);say('Field notebook','Each crate you open writes a line of the CV here.')}
 function begin(i){audio();load(i);mode='play';const c=CV[i];$('ov').hidden=true;say(`Stage ${i+1}: ${c.t}`,`${c.o}. ${c.go}`);hud();ui();if(document.activeElement)document.activeElement.blur();const r=$('scr').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight+60)document.querySelector('.bez').scrollIntoView({block:'start'})}
 function pause(){if(mode=='play'&&!S.done){mode='pause';show(`<h2>Paused</h2><button data-main data-res>Resume</button><div class="row"><button data-go="${lv}">Restart stage</button><button data-snd>${soundOn?"Sound on":"Sound off"}</button><button data-title>Leave game</button></div>`)}else if(mode=='pause')resume()}
 function resume(){mode='play';for(const k in keys)keys[k]=0;$('ov').hidden=true;ui();document.activeElement?.blur()}
@@ -456,9 +462,9 @@ async function submit(){const n=$('nm').value.trim().slice(0,16);if(!n)return;sa
  if(SCORE_API){$('sm').textContent='Sending your score';try{await api({id:save.id,...mine()});save.unsent=0}catch(e){const m={409:'Another player has this name. Try a different one.',429:'Too many tries. Wait a minute and send it again.',400:'That name can\u2019t be used. Try a different one.'}[e.message];save.unsent=m?0:1;store();if(m){if($('sm'))$('sm').textContent=m;return}}store()}
  board()}
 let from=null;
-async function board(){if(mode!='board')from=mode=='title'?null:lv+1;mode='board';let rows=save.local||[],on=0;
+async function board(){if(mode!='board'){from=mode=='title'?null:mode=='clear'?lv+1:-1;if(mode=='play'&&S.done)return}mode='board';let rows=save.local||[],on=0;
  const draw=(m)=>{const me=(save.name||'').toLowerCase();rows=[...rows].sort((a,b)=>b.score-a.score).slice(0,50);
-  show(`<h2 tabindex="-1">Scoreboard</h2><p>${m}</p>${rows.length?`<table><thead><tr><th>Rank</th><th>Player</th><th>Papers</th><th>Score</th></tr></thead><tbody>${rows.map((e,i)=>`<tr class="${String(e.name).toLowerCase()==me?'me':''}"><td>${i+1}</td><td>${esc(e.name)}</td><td>${+e.papers||0}/6</td><td>${(+e.score||0).toLocaleString('en')}</td></tr>`).join('')}</tbody></table>`:''}<div class="row">${from!=null&&from<6?`<button data-main data-go="${from}">Next: ${CV[from].s}</button>`:''}<button data-title>${from!=null?'Leave game':'Back'}</button></div>`);$('ov').scrollTop=0};
+  show(`<h2 tabindex="-1">Scoreboard</h2><p>${m}</p>${rows.length?`<table><thead><tr><th>Rank</th><th>Player</th><th>Papers</th><th>Score</th></tr></thead><tbody>${rows.map((e,i)=>`<tr class="${String(e.name).toLowerCase()==me?'me':''}"><td>${i+1}</td><td>${esc(e.name)}</td><td>${+e.papers||0}/6</td><td>${(+e.score||0).toLocaleString('en')}</td></tr>`).join('')}</tbody></table>`:''}<div class="row">${from==-1?'<button data-main data-res>Resume stage</button>':from!=null&&from<6?`<button data-main data-go="${from}">Next: ${CV[from].s}</button>`:''}<button data-title>${from!=null?'Leave game':'Back'}</button></div>`);$('ov').scrollTop=0};
  $('ov').style.cssText='--c:#14191c;--i:#fff';
  if(SCORE_API){draw('Loading the scores');try{if(save.unsent){await api({id:save.id,...mine()});save.unsent=0;store()}const d=await api();rows=d.scores;on=1}catch(e){}if(mode!='board')return}
  draw(on?(rows.length?'Best total over all six stages':'Nobody is listed yet. Finish a stage to be the first.'):SCORE_API?'The online scoreboard can\u2019t be reached. These are the scores on this device.':rows.length?'Scores on this device':'No scores yet. Finish a stage to add yours.')}
